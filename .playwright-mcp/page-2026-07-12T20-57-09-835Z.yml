@@ -1,0 +1,10 @@
+- generic [ref=f16e9]:
+  - generic [ref=f16e10]:
+    - generic [ref=f16e11]: 💕
+    - generic [ref=f16e12]: 情感分析
+    - generic [ref=f16e13]: 登录后使用 AI 分析功能
+  - generic [ref=f16e14]:
+    - textbox "邮箱" [ref=f16e15]
+    - textbox "密码" [ref=f16e16]
+    - generic [ref=f16e17] [cursor=pointer]: 登录
+    - generic [ref=f16e19] [cursor=pointer]: 没有账号？去注册

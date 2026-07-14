@@ -1,0 +1,132 @@
+- generic [ref=f11e14]:
+  - generic [ref=f11e15]:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: AI 关系分析
+                - generic: 读懂 TA 为什么生气
+                - generic: 描述你们的矛盾，AI 从性格、星座、性别多维度分析根本原因
+                - generic: 开始分析
+              - generic:
+                - generic: 💡 试试这个案例
+                - generic: 「我说我可以憋会儿，咱们走吧」—— 然后她生气了，为什么？
+    - generic [ref=f11e140]:
+      - generic [ref=f11e141]:
+        - generic [ref=f11e142]: 📊 关系仪表盘
+        - generic [ref=f11e143]: 你们已累计记录了 1 次冲突分析
+      - generic [ref=f11e144]:
+        - generic [ref=f11e145]: 关系健康度
+        - generic [ref=f11e153]:
+          - generic [ref=f11e154]: "90"
+          - generic [ref=f11e155]: 分
+        - generic [ref=f11e156]: 关系状态良好，继续保持 💕
+      - generic [ref=f11e157]:
+        - generic [ref=f11e158]:
+          - generic [ref=f11e159]: 📅
+          - generic [ref=f11e160]: "1"
+          - generic [ref=f11e161]: 本周冲突
+        - generic [ref=f11e162]:
+          - generic [ref=f11e163]: 📆
+          - generic [ref=f11e164]: "1"
+          - generic [ref=f11e165]: 本月冲突
+        - generic [ref=f11e166]:
+          - generic [ref=f11e167]: 📋
+          - generic [ref=f11e168]: "1"
+          - generic [ref=f11e169]: 总冲突
+      - generic [ref=f11e170]:
+        - generic [ref=f11e171]: 常见矛盾类型
+        - generic [ref=f11e173]:
+          - generic [ref=f11e174]: 表达方式
+          - generic [ref=f11e179]: 1次
+      - generic [ref=f11e180]:
+        - generic [ref=f11e181]: 📝 周报
+        - generic [ref=f11e182]:
+          - generic [ref=f11e183]: 生成本周关系报告，查看 AI 对你们关系的整体分析和建议
+          - generic [ref=f11e184] [cursor=pointer]: 生成本周报告
+      - generic [ref=f11e186]:
+        - generic [ref=f11e187]: 📌 最近分析
+        - generic [ref=f11e188]:
+          - generic [ref=f11e189]: 她来我家，晚上要回去，我说我送你，走到门口我肚子有点疼，我说「没事我可以憋会儿，走吧」然后她就不开心了
+          - generic [ref=f11e190]: 这件事的本质矛盾在于，你（ENFP双鱼座）试图用牺牲自己身体感受的方式表达爱意，但对方（ISFJ射手座）感受到的却是你忽视了她的情感需求。从MBTI角度看，ENFP倾向于用直觉和情感驱动行动，习惯用‘...
+          - generic [ref=f11e191]: 表达方式
+          - generic [ref=f11e194]: 7月13日 04:24
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: T
+                - generic: testqa
+                - generic: testqa_20260713@test.com
+              - generic:
+                - generic: 个人信息
+                - generic:
+                  - generic: MBTI 类型
+                  - generic:
+                    - generic:
+                      - generic: ENFP
+                      - generic: ▼
+                - generic:
+                  - generic: 星座
+                  - generic:
+                    - generic:
+                      - generic: 选择星座
+                      - generic: ▼
+                - generic:
+                  - generic: 性别
+                  - generic:
+                    - generic: 男
+                    - generic: 女
+                - generic: 保存修改
+              - generic:
+                - generic: 伴侣绑定
+                - generic:
+                  - generic: 与伴侣绑定后，可以生成专属的关系分析和建议
+                  - generic: 生成邀请码
+                  - generic: 或
+                  - generic:
+                    - generic: 输入伴侣的邀请码
+                    - generic:
+                      - textbox:
+                        - /placeholder: 邀请码
+                      - generic: 绑定
+              - generic:
+                - generic: 设置
+                - generic:
+                  - generic: 通知设置
+                  - generic:
+                    - switch [checked]
+                - generic:
+                  - generic: 版本信息
+                  - generic: v1.0.0
+              - generic: 退出登录
+  - tablist [ref=f11e32]:
+    - tab "🔍 🔍 分析" [ref=f11e34] [cursor=pointer]:
+      - generic [ref=f11e35]:
+        - generic [ref=f11e36]: 🔍
+        - generic [ref=f11e38]: 🔍
+      - generic [ref=f11e40]: 分析
+    - tab "📋 📋 雷区" [ref=f11e42] [cursor=pointer]:
+      - generic [ref=f11e43]:
+        - generic [ref=f11e44]: 📋
+        - generic [ref=f11e46]: 📋
+      - generic [ref=f11e48]: 雷区
+    - tab "📊 📊 仪表盘" [active] [selected] [ref=f11e50] [cursor=pointer]:
+      - generic [ref=f11e51]:
+        - generic [ref=f11e52]: 📊
+        - generic [ref=f11e54]: 📊
+      - generic [ref=f11e56]: 仪表盘
+    - tab "🎁 🎁 盲盒" [ref=f11e58] [cursor=pointer]:
+      - generic [ref=f11e59]:
+        - generic [ref=f11e60]: 🎁
+        - generic [ref=f11e62]: 🎁
+      - generic [ref=f11e64]: 盲盒
+    - tab "👤 👤 我的" [ref=f11e66] [cursor=pointer]:
+      - generic [ref=f11e67]:
+        - generic [ref=f11e68]: 👤
+        - generic [ref=f11e70]: 👤
+      - generic [ref=f11e72]: 我的

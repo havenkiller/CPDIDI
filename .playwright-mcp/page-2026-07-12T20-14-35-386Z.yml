@@ -1,0 +1,148 @@
+- generic [ref=f9e8]:
+  - generic [ref=f9e9]:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: AI 关系分析
+                - generic: 读懂 TA 为什么生气
+                - generic: 描述你们的矛盾，AI 从性格、星座、性别多维度分析根本原因
+                - generic: 开始分析
+              - generic:
+                - generic: 💡 试试这个案例
+                - generic: 「我说我可以憋会儿，咱们走吧」—— 然后她生气了，为什么？
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic: 📋 雷区记录
+              - generic: 已记录 1 次冲突分析
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic: 她来我家，晚上要回去，我说我送你，走到门口我肚子有点疼，我说「没事我可以憋会儿，走吧」然后她就不开心了
+                      - generic:
+                        - generic: 关心
+                        - generic: 7月13日 03:34
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic: 📊 关系仪表盘
+                  - generic: 你们已累计记录了 1 次冲突分析
+                - generic:
+                  - generic: 关系健康度
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic: "90"
+                        - generic: 分
+                  - generic: 关系状态良好，继续保持 💕
+                - generic:
+                  - generic:
+                    - generic: 📅
+                    - generic: "1"
+                    - generic: 本周冲突
+                  - generic:
+                    - generic: 📆
+                    - generic: "1"
+                    - generic: 本月冲突
+                  - generic:
+                    - generic: 📋
+                    - generic: "1"
+                    - generic: 总冲突
+                - generic:
+                  - generic: 常见矛盾类型
+                  - generic:
+                    - generic:
+                      - generic: 关心
+                      - generic: 1次
+                - generic:
+                  - generic: 📝 周报
+                  - generic:
+                    - generic: 生成本周关系报告，查看 AI 对你们关系的整体分析和建议
+                    - generic: 生成本周报告
+                - generic:
+                  - generic: 📌 最近分析
+                  - generic:
+                    - generic: 她来我家，晚上要回去，我说我送你，走到门口我肚子有点疼，我说「没事我可以憋会儿，走吧」然后她就不开心了
+                    - generic: 核心矛盾在于你试图用理性解决问题（肚子疼但坚持送她），却忽略了她的情感需求。从MBTI角度来看，你是INTP，倾向于逻辑优先、轻视身体不适的‘小事’，认为‘我能忍’就代表没问题；而她是ISFJ，注重实...
+                    - generic: 关心
+                    - generic: 7月13日 03:34
+    - generic [ref=f9e176]:
+      - generic [ref=f9e177]:
+        - generic [ref=f9e178]: D
+        - generic [ref=f9e180]: Demo用户
+        - generic [ref=f9e181]: demo@test.com
+      - generic [ref=f9e182]:
+        - generic [ref=f9e183]: 个人信息
+        - generic [ref=f9e184]:
+          - generic [ref=f9e185]: MBTI 类型
+          - generic [ref=f9e187] [cursor=pointer]:
+            - generic [ref=f9e188]: 选择 MBTI
+            - generic [ref=f9e189]: ▼
+        - generic [ref=f9e190]:
+          - generic [ref=f9e191]: 星座
+          - generic [ref=f9e193] [cursor=pointer]:
+            - generic [ref=f9e194]: 选择星座
+            - generic [ref=f9e195]: ▼
+        - generic [ref=f9e196]:
+          - generic [ref=f9e197]: 性别
+          - generic [ref=f9e198]:
+            - generic [ref=f9e199] [cursor=pointer]: 男
+            - generic [ref=f9e201] [cursor=pointer]: 女
+        - generic [ref=f9e203] [cursor=pointer]: 保存修改
+      - generic [ref=f9e205]:
+        - generic [ref=f9e206]: 伴侣绑定
+        - generic [ref=f9e207]:
+          - generic [ref=f9e208]: 与伴侣绑定后，可以生成专属的关系分析和建议
+          - generic [ref=f9e209]: 生成邀请码
+          - generic [ref=f9e212]: 或
+          - generic [ref=f9e216]:
+            - generic [ref=f9e217]: 输入伴侣的邀请码
+            - generic [ref=f9e218]:
+              - textbox "邀请码" [ref=f9e219]
+              - generic: 绑定
+      - generic [ref=f9e221]:
+        - generic [ref=f9e222]: 设置
+        - generic [ref=f9e223]:
+          - generic [ref=f9e224]: 通知设置
+          - switch [checked] [ref=f9e228] [cursor=pointer]
+        - generic [ref=f9e230]:
+          - generic [ref=f9e231]: 版本信息
+          - generic [ref=f9e232]: v1.0.0
+      - generic [ref=f9e233] [cursor=pointer]: 退出登录
+  - tablist [ref=f9e26]:
+    - tab "🔍 🔍 分析" [ref=f9e28] [cursor=pointer]:
+      - generic [ref=f9e29]:
+        - generic [ref=f9e30]: 🔍
+        - generic [ref=f9e32]: 🔍
+      - generic [ref=f9e34]: 分析
+    - tab "📋 📋 雷区" [ref=f9e36] [cursor=pointer]:
+      - generic [ref=f9e37]:
+        - generic [ref=f9e38]: 📋
+        - generic [ref=f9e40]: 📋
+      - generic [ref=f9e42]: 雷区
+    - tab "📊 📊 仪表盘" [ref=f9e44] [cursor=pointer]:
+      - generic [ref=f9e45]:
+        - generic [ref=f9e46]: 📊
+        - generic [ref=f9e48]: 📊
+      - generic [ref=f9e50]: 仪表盘
+    - tab "🎁 🎁 盲盒" [ref=f9e52] [cursor=pointer]:
+      - generic [ref=f9e53]:
+        - generic [ref=f9e54]: 🎁
+        - generic [ref=f9e56]: 🎁
+      - generic [ref=f9e58]: 盲盒
+    - tab "👤 👤 我的" [active] [selected] [ref=f9e60] [cursor=pointer]:
+      - generic [ref=f9e61]:
+        - generic [ref=f9e62]: 👤
+        - generic [ref=f9e64]: 👤
+      - generic [ref=f9e66]: 我的

@@ -1,0 +1,11 @@
+- generic [ref=e8]:
+  - generic [ref=e14]:
+    - generic [ref=e15]: 读懂 TA 为什么生气
+    - generic [ref=e16]: 描述你们的矛盾，AI 从性格、星座、性别多维度分析根本原因
+    - generic [ref=e17] [cursor=pointer]: 开始分析
+  - tablist [ref=e21]:
+    - tab "分析" [selected] [ref=e23] [cursor=pointer]
+    - tab "雷区" [ref=e33] [cursor=pointer]
+    - tab "仪表盘" [ref=e43] [cursor=pointer]
+    - tab "我的" [ref=e53] [cursor=pointer]
+    - tab "更多" [ref=e63] [cursor=pointer]

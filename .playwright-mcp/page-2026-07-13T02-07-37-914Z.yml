@@ -1,0 +1,99 @@
+- generic [ref=f17e14]:
+  - generic [ref=f17e15]:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: AI 关系分析
+                - generic: 读懂 TA 为什么生气
+                - generic: 描述你们的矛盾，AI 从性格、星座、性别多维度分析根本原因
+                - generic: 开始分析
+    - generic [ref=f17e19]:
+      - generic [ref=f17e20]:
+        - generic [ref=f17e21]: T
+        - generic [ref=f17e23]: TestUser
+        - generic [ref=f17e24]: test@test.com
+      - generic [ref=f17e25]:
+        - generic [ref=f17e26]: 个人信息
+        - generic [ref=f17e27]:
+          - generic [ref=f17e28]: MBTI 类型
+          - generic [ref=f17e30] [cursor=pointer]:
+            - generic [ref=f17e31]: INTP
+            - generic [ref=f17e32]: ▼
+        - generic [ref=f17e33]:
+          - generic [ref=f17e34]: 星座
+          - generic [ref=f17e36] [cursor=pointer]:
+            - generic [ref=f17e37]: Pisces
+            - generic [ref=f17e38]: ▼
+        - generic [ref=f17e39]:
+          - generic [ref=f17e40]: 性别
+          - generic [ref=f17e41]:
+            - generic [ref=f17e42] [cursor=pointer]: 男
+            - generic [ref=f17e44] [cursor=pointer]: 女
+        - generic [ref=f17e47]:
+          - generic [ref=f17e48]: 对方的信息（自动填充分析表单）
+          - generic [ref=f17e49]: 填写伴侣的信息后，分析表单会自动填充
+          - generic [ref=f17e50]:
+            - generic [ref=f17e51]: 对方 MBTI
+            - generic [ref=f17e53] [cursor=pointer]:
+              - generic [ref=f17e54]: ISFJ
+              - generic [ref=f17e55]: ▼
+          - generic [ref=f17e56]:
+            - generic [ref=f17e57]: 对方星座
+            - generic [ref=f17e59] [cursor=pointer]:
+              - generic [ref=f17e60]: Sagittarius
+              - generic [ref=f17e61]: ▼
+          - generic [ref=f17e62]:
+            - generic [ref=f17e63]: 对方性别
+            - generic [ref=f17e64]:
+              - generic [ref=f17e65] [cursor=pointer]: 男
+              - generic [ref=f17e67] [cursor=pointer]: 女
+        - generic [ref=f17e69] [cursor=pointer]: 保存修改
+      - generic [ref=f17e71]:
+        - generic [ref=f17e72]: 伴侣绑定
+        - generic [ref=f17e73]:
+          - generic [ref=f17e74]: 与伴侣绑定后，可以生成专属的关系分析和建议
+          - generic [ref=f17e75]: 生成邀请码
+          - generic [ref=f17e78]: 或
+          - generic [ref=f17e82]:
+            - generic [ref=f17e83]: 输入伴侣的邀请码
+            - generic [ref=f17e84]:
+              - textbox "邀请码" [ref=f17e85]
+              - generic: 绑定
+      - generic [ref=f17e87]:
+        - generic [ref=f17e88]: 设置
+        - generic [ref=f17e89]:
+          - generic [ref=f17e90]: 通知设置
+          - switch [checked] [ref=f17e94] [cursor=pointer]
+        - generic [ref=f17e96]:
+          - generic [ref=f17e97]: 版本信息
+          - generic [ref=f17e98]: v1.0.0
+      - generic [ref=f17e99] [cursor=pointer]: 退出登录
+  - tablist [ref=f17e103]:
+    - tab "🔍 🔍 分析" [ref=f17e105] [cursor=pointer]:
+      - generic [ref=f17e106]:
+        - generic [ref=f17e107]: 🔍
+        - generic [ref=f17e109]: 🔍
+      - generic [ref=f17e111]: 分析
+    - tab "📋 📋 雷区" [ref=f17e113] [cursor=pointer]:
+      - generic [ref=f17e114]:
+        - generic [ref=f17e115]: 📋
+        - generic [ref=f17e117]: 📋
+      - generic [ref=f17e119]: 雷区
+    - tab "📊 📊 仪表盘" [ref=f17e121] [cursor=pointer]:
+      - generic [ref=f17e122]:
+        - generic [ref=f17e123]: 📊
+        - generic [ref=f17e125]: 📊
+      - generic [ref=f17e127]: 仪表盘
+    - tab "🎁 🎁 盲盒" [ref=f17e129] [cursor=pointer]:
+      - generic [ref=f17e130]:
+        - generic [ref=f17e131]: 🎁
+        - generic [ref=f17e133]: 🎁
+      - generic [ref=f17e135]: 盲盒
+    - tab "👤 👤 我的" [active] [selected] [ref=f17e137] [cursor=pointer]:
+      - generic [ref=f17e138]:
+        - generic [ref=f17e139]: 👤
+        - generic [ref=f17e141]: 👤
+      - generic [ref=f17e143]: 我的

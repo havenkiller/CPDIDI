@@ -1,0 +1,24 @@
+[     117ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:2104
+[     147ms] [LOG] Running application "main" with appParams:
+ {rootTag: #root, hydrate: undefined} 
+Development-level warnings: ON.
+Performance optimizations: OFF. @ http://localhost:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:2104
+[     186ms] [WARNING] props.pointerEvents is deprecated. Use style.pointerEvents @ http://localhost:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:2104
+[ 1251431ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\navigation\AppNavigator.tsx: Identifier 'ProfileScreen' has already been declared. (29:9)
+
+  27 | function DashboardScreen() { return <PlaceholderScreen title="关系仪表盘" />; }
+  28 | function BlindBoxScreen() { return <PlaceholderScreen title="盲盒惩罚" />; }
+> 29 | function ProfileScreen() { return <PlaceholderScreen title="个人中心" />; }
+     |          ^
+  30 |
+  31 | function TabIcon({ label, focused }: { label: string; focused: boolean }) {
+  32 |   const icons: Record<string, string> = {
+[ 1313350ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\navigation\AppNavigator.tsx: Identifier 'DashboardScreen' has already been declared. (29:9)
+
+  27 | }
+  28 |
+> 29 | function DashboardScreen() { return <PlaceholderScreen title="关系仪表盘" />; }
+     |          ^
+  30 | function BlindBoxScreen() { return <PlaceholderScreen title="盲盒惩罚" />; }
+  31 | function TabIcon({ label, focused }: { label: string; focused: boolean }) {
+  32 |   const icons: Record<string, string> = {

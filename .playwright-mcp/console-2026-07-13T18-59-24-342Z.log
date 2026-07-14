@@ -1,0 +1,252 @@
+[     122ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5174/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:2104
+[     151ms] [WARNING] "shadow*" style props are deprecated. Use "boxShadow". @ http://localhost:5174/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:2104
+[     160ms] [LOG] Running application "main" with appParams:
+ {rootTag: #root, hydrate: undefined} 
+Development-level warnings: ON.
+Performance optimizations: OFF. @ http://localhost:5174/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:2104
+[     197ms] [WARNING] props.pointerEvents is deprecated. Use style.pointerEvents @ http://localhost:5174/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:2104
+[  117370ms] [WARNING] Disconnected from Metro (1006)
+To reconnect:
+- Ensure that Metro is running and available on the same network
+- Reload this app (will trigger further help if Metro cannot be connected to) @ http://localhost:5174/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:2104
+[ 1658411ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5174/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:0
+[ 1658411ms] [ERROR] Refused to execute script from 'http://localhost:5174/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable' because its MIME type ('application/json') is not executable, and strict MIME type checking is enabled. @ http://localhost:5174/:0
+[ 1661402ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5174/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:0
+[ 1661402ms] [ERROR] Refused to execute script from 'http://localhost:5174/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable' because its MIME type ('application/json') is not executable, and strict MIME type checking is enabled. @ http://localhost:5174/:0
+[ 1830310ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5174/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:0
+[ 1830311ms] [ERROR] Refused to execute script from 'http://localhost:5174/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable' because its MIME type ('application/json') is not executable, and strict MIME type checking is enabled. @ http://localhost:5174/:0
+[ 1912740ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:5174/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:0
+[ 1912740ms] [ERROR] Refused to execute script from 'http://localhost:5174/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable' because its MIME type ('application/json') is not executable, and strict MIME type checking is enabled. @ http://localhost:5174/:0
+[ 2321102ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5174/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:2104
+[ 2321126ms] [WARNING] "shadow*" style props are deprecated. Use "boxShadow". @ http://localhost:5174/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:2104
+[ 2321134ms] [LOG] Running application "main" with appParams:
+ {rootTag: #root, hydrate: undefined} 
+Development-level warnings: ON.
+Performance optimizations: OFF. @ http://localhost:5174/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:2104
+[ 2321158ms] [WARNING] props.pointerEvents is deprecated. Use style.pointerEvents @ http://localhost:5174/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:2104
+[ 4261379ms] [WARNING] Image: style.tintColor is deprecated. Please use props.tintColor. @ http://localhost:5174/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:2104
+[ 4297890ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4297919ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4298220ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4298509ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4298875ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4298907ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4299468ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4299940ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4299970ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4300615ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4300891ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4301102ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4301374ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4301541ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4301742ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4302025ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4302355ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4302839ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4302904ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4303570ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4304045ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4304470ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4306373ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\ProfileScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (412:4)
+
+  410 |         </View>
+  411 |       </Modal>
+> 412 |     </ScrollView>
+      |     ^
+  413 |   );
+  414 | }
+  415 |
+[ 4395403ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\AuthScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (416:6)
+
+  414 |           )}
+  415 |         </View>
+> 416 |       </View>
+      |       ^
+  417 |     </KeyboardAvoidingView>
+  418 |   );
+  419 | }
+[ 4397422ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\screens\AuthScreen.tsx: Expected corresponding JSX closing tag for <FadeInView>. (416:6)
+
+  414 |           )}
+  415 |         </View>
+> 416 |       </View>
+      |       ^
+  417 |     </KeyboardAvoidingView>
+  418 |   );
+  419 | }

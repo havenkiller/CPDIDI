@@ -1,0 +1,97 @@
+- generic [ref=f9e8]:
+  - generic [ref=f9e9]:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: AI 关系分析
+                - generic: 读懂 TA 为什么生气
+                - generic: 描述你们的矛盾，AI 从性格、星座、性别多维度分析根本原因
+                - generic: 开始分析
+              - generic:
+                - generic: 💡 试试这个案例
+                - generic: 「我说我可以憋会儿，咱们走吧」—— 然后她生气了，为什么？
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic: 📋 雷区记录
+              - generic: 已记录 1 次冲突分析
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic: 她来我家，晚上要回去，我说我送你，走到门口我肚子有点疼，我说「没事我可以憋会儿，走吧」然后她就不开心了
+                      - generic:
+                        - generic: 关心
+                        - generic: 7月13日 03:34
+    - generic [ref=f9e117]:
+      - generic [ref=f9e118]:
+        - generic [ref=f9e119]: 📊 关系仪表盘
+        - generic [ref=f9e120]: 你们已累计记录了 1 次冲突分析
+      - generic [ref=f9e121]:
+        - generic [ref=f9e122]: 关系健康度
+        - generic [ref=f9e130]:
+          - generic [ref=f9e131]: "90"
+          - generic [ref=f9e132]: 分
+        - generic [ref=f9e133]: 关系状态良好，继续保持 💕
+      - generic [ref=f9e134]:
+        - generic [ref=f9e135]:
+          - generic [ref=f9e136]: 📅
+          - generic [ref=f9e137]: "1"
+          - generic [ref=f9e138]: 本周冲突
+        - generic [ref=f9e139]:
+          - generic [ref=f9e140]: 📆
+          - generic [ref=f9e141]: "1"
+          - generic [ref=f9e142]: 本月冲突
+        - generic [ref=f9e143]:
+          - generic [ref=f9e144]: 📋
+          - generic [ref=f9e145]: "1"
+          - generic [ref=f9e146]: 总冲突
+      - generic [ref=f9e147]:
+        - generic [ref=f9e148]: 常见矛盾类型
+        - generic [ref=f9e150]:
+          - generic [ref=f9e151]: 关心
+          - generic [ref=f9e156]: 1次
+      - generic [ref=f9e157]:
+        - generic [ref=f9e158]: 📝 周报
+        - generic [ref=f9e159]:
+          - generic [ref=f9e160]: 生成本周关系报告，查看 AI 对你们关系的整体分析和建议
+          - generic [ref=f9e161] [cursor=pointer]: 生成本周报告
+      - generic [ref=f9e163]:
+        - generic [ref=f9e164]: 📌 最近分析
+        - generic [ref=f9e165]:
+          - generic [ref=f9e166]: 她来我家，晚上要回去，我说我送你，走到门口我肚子有点疼，我说「没事我可以憋会儿，走吧」然后她就不开心了
+          - generic [ref=f9e167]: 核心矛盾在于你试图用理性解决问题（肚子疼但坚持送她），却忽略了她的情感需求。从MBTI角度来看，你是INTP，倾向于逻辑优先、轻视身体不适的‘小事’，认为‘我能忍’就代表没问题；而她是ISFJ，注重实...
+          - generic [ref=f9e168]: 关心
+          - generic [ref=f9e171]: 7月13日 03:34
+  - tablist [ref=f9e26]:
+    - tab "🔍 🔍 分析" [ref=f9e28] [cursor=pointer]:
+      - generic [ref=f9e29]:
+        - generic [ref=f9e30]: 🔍
+        - generic [ref=f9e32]: 🔍
+      - generic [ref=f9e34]: 分析
+    - tab "📋 📋 雷区" [ref=f9e36] [cursor=pointer]:
+      - generic [ref=f9e37]:
+        - generic [ref=f9e38]: 📋
+        - generic [ref=f9e40]: 📋
+      - generic [ref=f9e42]: 雷区
+    - tab "📊 📊 仪表盘" [active] [selected] [ref=f9e44] [cursor=pointer]:
+      - generic [ref=f9e45]:
+        - generic [ref=f9e46]: 📊
+        - generic [ref=f9e48]: 📊
+      - generic [ref=f9e50]: 仪表盘
+    - tab "🎁 🎁 盲盒" [ref=f9e52] [cursor=pointer]:
+      - generic [ref=f9e53]:
+        - generic [ref=f9e54]: 🎁
+        - generic [ref=f9e56]: 🎁
+      - generic [ref=f9e58]: 盲盒
+    - tab "👤 👤 我的" [ref=f9e60] [cursor=pointer]:
+      - generic [ref=f9e61]:
+        - generic [ref=f9e62]: 👤
+        - generic [ref=f9e64]: 👤
+      - generic [ref=f9e66]: 我的

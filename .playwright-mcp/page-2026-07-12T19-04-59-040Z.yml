@@ -1,0 +1,54 @@
+- generic [ref=f4e14]:
+  - generic [ref=f4e19]:
+    - generic [ref=f4e20]:
+      - generic [ref=f4e21]: AI 关系分析
+      - generic [ref=f4e23]: 读懂 TA 为什么生气
+      - generic [ref=f4e24]: 描述你们的矛盾，AI 从性格、星座、性别多维度分析根本原因
+      - generic [active] [ref=f4e25] [cursor=pointer]: 开始分析
+    - generic [ref=f4e27] [cursor=pointer]:
+      - generic [ref=f4e28]: 💡 试试这个案例
+      - generic [ref=f4e29]: 「我说我可以憋会儿，咱们走吧」—— 然后她生气了，为什么？
+    - generic [ref=f4e30]:
+      - generic [ref=f4e31]: 描述发生了什么
+      - textbox "客观地描述事件的经过…" [ref=f4e32]
+      - generic [ref=f4e33]: 你的信息
+      - generic [ref=f4e34]:
+        - generic [ref=f4e35]: MBTI
+        - generic [ref=f4e38]: 星座
+        - generic [ref=f4e41]:
+          - generic [ref=f4e42] [cursor=pointer]: 男
+          - generic [ref=f4e44] [cursor=pointer]: 女
+      - generic [ref=f4e46]: 对方的信息
+      - generic [ref=f4e47]:
+        - generic [ref=f4e48]: MBTI
+        - generic [ref=f4e51]: 星座
+        - generic [ref=f4e54]:
+          - generic [ref=f4e55] [cursor=pointer]: 男
+          - generic [ref=f4e57] [cursor=pointer]: 女
+      - generic: 分析根本原因
+  - tablist [ref=f4e62]:
+    - tab "🔍 🔍 分析" [selected] [ref=f4e64] [cursor=pointer]:
+      - generic [ref=f4e65]:
+        - generic [ref=f4e66]: 🔍
+        - generic [ref=f4e68]: 🔍
+      - generic [ref=f4e70]: 分析
+    - tab "📋 📋 雷区" [ref=f4e72] [cursor=pointer]:
+      - generic [ref=f4e73]:
+        - generic [ref=f4e74]: 📋
+        - generic [ref=f4e76]: 📋
+      - generic [ref=f4e78]: 雷区
+    - tab "📊 📊 仪表盘" [ref=f4e80] [cursor=pointer]:
+      - generic [ref=f4e81]:
+        - generic [ref=f4e82]: 📊
+        - generic [ref=f4e84]: 📊
+      - generic [ref=f4e86]: 仪表盘
+    - tab "🎁 🎁 盲盒" [ref=f4e88] [cursor=pointer]:
+      - generic [ref=f4e89]:
+        - generic [ref=f4e90]: 🎁
+        - generic [ref=f4e92]: 🎁
+      - generic [ref=f4e94]: 盲盒
+    - tab "👤 👤 我的" [ref=f4e96] [cursor=pointer]:
+      - generic [ref=f4e97]:
+        - generic [ref=f4e98]: 👤
+        - generic [ref=f4e100]: 👤
+      - generic [ref=f4e102]: 我的

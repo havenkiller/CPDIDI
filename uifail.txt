@@ -1,0 +1,54 @@
+All 4 screens tested. Here is the complete test report:
+
+---
+
+## UI Testing Report
+
+### 1. Minefield Screen (雷区)
+
+| Check | Result |
+|---|---|
+| Header "📋 雷区记录" with conflict count | **PASS** - Shows "已记录 1 次冲突分析" |
+| Conflict cards with description and tags | **PASS** - Card with description text and "关心" tag |
+| Click card opens detail Modal | **PASS** - Modal appeared with full details |
+| 事件描述 section | **PASS** |
+| 你的信息 section | **PASS** - INTP / 双鱼座 / 男 |
+| 对方信息 section | **PASS** - ISFJ / 射手座 / 女 |
+| 🔍根本原因 section | **PASS** - Detailed multi-perspective analysis |
+| 💬道歉重点 section | **PASS** - Specific apology guidance |
+| 🎯补救行动 section | **PASS** - 3-step action plan |
+| Close modal | **PASS** |
+| Screenshot | **PASS** - `minefield-modal.png` |
+
+### 2. Dashboard Screen (仪表盘)
+
+| Check | Result |
+|---|---|
+| Header "📊 关系仪表盘" | **PASS** - With "你们已累计记录了 1 次冲突分析" |
+| Health score circle | **PASS** - Score "90", status "关系状态良好" |
+| 3 stat cards | **PASS** - 本周冲突:1, 本月冲突:1, 总冲突:1 |
+| 常见矛盾类型 tag bars | **PASS** - "关心 1次" |
+| AI 周报 section | **PASS** - With "生成本周报告" button |
+| 最近一次分析 card | **PASS** - With preview, tag, date |
+| Screenshot | **PASS** - `dashboard.png` |
+
+### 3. BlindBox Screen (盲盒)
+
+| Check | Result |
+|---|---|
+| Header "🎁 盲盒惩罚" | **PASS** - With subtitle |
+| Available conflicts shown | **PASS** - Shows "所有冲突都已抽取过惩罚" (all drawn) |
+| "抽取盲盒" button | **SKIP** - Not available; all conflicts already drawn for this user |
+| Punishment history card | **PASS** - Type badge "做一件事" with full punishment content and ⏳ status |
+| Screenshot | **PASS** - `blindbox.png` |
+
+### 4. Profile Screen (我的)
+
+| Check | Result |
+|---|---|
+| Avatar/icon, nickname, email | **PASS** - "T" icon, "testqa", "testqa_20260713@test.com" |
+| 个人信息 section | **PASS** - MBTI dropdown opened with all 16 types, 星座 dropdown, 性别 toggles |
+| 伴侣绑定 section | **PASS** - 生成邀请码 button, 邀请码 textbox with 绑定 |
+| 设置 section | **PASS** - 通知开关 (on), 版本信息 v1.0.0 |
+| 退出登录 button | **PASS** - Visible |
+|

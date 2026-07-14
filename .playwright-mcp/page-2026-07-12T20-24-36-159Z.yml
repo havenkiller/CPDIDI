@@ -1,0 +1,36 @@
+- generic [ref=f11e14]:
+  - generic [ref=f11e19]:
+    - generic [ref=f11e20]:
+      - generic [ref=f11e21]: AI 关系分析
+      - generic [ref=f11e23]: 读懂 TA 为什么生气
+      - generic [ref=f11e24]: 描述你们的矛盾，AI 从性格、星座、性别多维度分析根本原因
+      - generic [ref=f11e25] [cursor=pointer]: 开始分析
+    - generic [ref=f11e27] [cursor=pointer]:
+      - generic [ref=f11e28]: 💡 试试这个案例
+      - generic [ref=f11e29]: 「我说我可以憋会儿，咱们走吧」—— 然后她生气了，为什么？
+  - tablist [ref=f11e32]:
+    - tab "🔍 🔍 分析" [selected] [ref=f11e34] [cursor=pointer]:
+      - generic [ref=f11e35]:
+        - generic [ref=f11e36]: 🔍
+        - generic [ref=f11e38]: 🔍
+      - generic [ref=f11e40]: 分析
+    - tab "📋 📋 雷区" [ref=f11e42] [cursor=pointer]:
+      - generic [ref=f11e43]:
+        - generic [ref=f11e44]: 📋
+        - generic [ref=f11e46]: 📋
+      - generic [ref=f11e48]: 雷区
+    - tab "📊 📊 仪表盘" [ref=f11e50] [cursor=pointer]:
+      - generic [ref=f11e51]:
+        - generic [ref=f11e52]: 📊
+        - generic [ref=f11e54]: 📊
+      - generic [ref=f11e56]: 仪表盘
+    - tab "🎁 🎁 盲盒" [ref=f11e58] [cursor=pointer]:
+      - generic [ref=f11e59]:
+        - generic [ref=f11e60]: 🎁
+        - generic [ref=f11e62]: 🎁
+      - generic [ref=f11e64]: 盲盒
+    - tab "👤 👤 我的" [ref=f11e66] [cursor=pointer]:
+      - generic [ref=f11e67]:
+        - generic [ref=f11e68]: 👤
+        - generic [ref=f11e70]: 👤
+      - generic [ref=f11e72]: 我的

@@ -1,0 +1,97 @@
+- generic [ref=f15e14]:
+  - generic [ref=f15e15]:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: AI 关系分析
+                - generic: 读懂 TA 为什么生气
+                - generic: 描述你们的矛盾，AI 从性格、星座、性别多维度分析根本原因
+                - generic: 开始分析
+    - generic [ref=f15e19]:
+      - generic [ref=f15e20]:
+        - generic [ref=f15e21]: T
+        - generic [ref=f15e23]: testqa
+        - generic [ref=f15e24]: testqa_20260713@test.com
+      - generic [ref=f15e25]:
+        - generic [ref=f15e26]: 个人信息
+        - generic [ref=f15e27]:
+          - generic [ref=f15e28]: MBTI 类型
+          - generic [ref=f15e30] [cursor=pointer]:
+            - generic [ref=f15e31]: ENFP
+            - generic [ref=f15e32]: ▼
+        - generic [ref=f15e33]:
+          - generic [ref=f15e34]: 星座
+          - generic [ref=f15e36] [cursor=pointer]:
+            - generic [ref=f15e37]: 选择星座
+            - generic [ref=f15e38]: ▼
+        - generic [ref=f15e39]:
+          - generic [ref=f15e40]: 性别
+          - generic [ref=f15e41]:
+            - generic [ref=f15e42] [cursor=pointer]: 男
+            - generic [ref=f15e44] [cursor=pointer]: 女
+        - generic [ref=f15e47]: 对方的信息（自动填充分析表单）
+        - generic [ref=f15e48]:
+          - generic [ref=f15e49]: 对方 MBTI
+          - generic [ref=f15e51] [cursor=pointer]:
+            - generic [ref=f15e52]: 选择 MBTI
+            - generic [ref=f15e53]: ▼
+        - generic [ref=f15e54]:
+          - generic [ref=f15e55]: 对方星座
+          - generic [ref=f15e57] [cursor=pointer]:
+            - generic [ref=f15e58]: 选择星座
+            - generic [ref=f15e59]: ▼
+        - generic [ref=f15e60]:
+          - generic [ref=f15e61]: 对方性别
+          - generic [ref=f15e62]:
+            - generic [ref=f15e63] [cursor=pointer]: 男
+            - generic [ref=f15e65] [cursor=pointer]: 女
+        - generic [ref=f15e67] [cursor=pointer]: 保存修改
+      - generic [ref=f15e69]:
+        - generic [ref=f15e70]: 伴侣绑定
+        - generic [ref=f15e71]:
+          - generic [ref=f15e72]: 与伴侣绑定后，可以生成专属的关系分析和建议
+          - generic [ref=f15e73]: 生成邀请码
+          - generic [ref=f15e76]: 或
+          - generic [ref=f15e80]:
+            - generic [ref=f15e81]: 输入伴侣的邀请码
+            - generic [ref=f15e82]:
+              - textbox "邀请码" [ref=f15e83]
+              - generic: 绑定
+      - generic [ref=f15e85]:
+        - generic [ref=f15e86]: 设置
+        - generic [ref=f15e87]:
+          - generic [ref=f15e88]: 通知设置
+          - switch [checked] [ref=f15e92] [cursor=pointer]
+        - generic [ref=f15e94]:
+          - generic [ref=f15e95]: 版本信息
+          - generic [ref=f15e96]: v1.0.0
+      - generic [ref=f15e97] [cursor=pointer]: 退出登录
+  - tablist [ref=f15e101]:
+    - tab "🔍 🔍 分析" [ref=f15e103] [cursor=pointer]:
+      - generic [ref=f15e104]:
+        - generic [ref=f15e105]: 🔍
+        - generic [ref=f15e107]: 🔍
+      - generic [ref=f15e109]: 分析
+    - tab "📋 📋 雷区" [ref=f15e111] [cursor=pointer]:
+      - generic [ref=f15e112]:
+        - generic [ref=f15e113]: 📋
+        - generic [ref=f15e115]: 📋
+      - generic [ref=f15e117]: 雷区
+    - tab "📊 📊 仪表盘" [ref=f15e119] [cursor=pointer]:
+      - generic [ref=f15e120]:
+        - generic [ref=f15e121]: 📊
+        - generic [ref=f15e123]: 📊
+      - generic [ref=f15e125]: 仪表盘
+    - tab "🎁 🎁 盲盒" [ref=f15e127] [cursor=pointer]:
+      - generic [ref=f15e128]:
+        - generic [ref=f15e129]: 🎁
+        - generic [ref=f15e131]: 🎁
+      - generic [ref=f15e133]: 盲盒
+    - tab "👤 👤 我的" [active] [selected] [ref=f15e135] [cursor=pointer]:
+      - generic [ref=f15e136]:
+        - generic [ref=f15e137]: 👤
+        - generic [ref=f15e139]: 👤
+      - generic [ref=f15e141]: 我的

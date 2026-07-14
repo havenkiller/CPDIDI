@@ -1,0 +1,121 @@
+- generic [ref=f10e22]:
+  - generic [ref=f10e23]:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: AI 关系分析
+                - generic: 读懂 TA 为什么生气
+                - generic: 描述你们的矛盾，AI 从性格、星座、性别多维度分析根本原因
+              - generic:
+                - generic: 💡 试试这个案例
+                - generic: 「我说我可以憋会儿，咱们走吧」—— 然后她生气了，为什么？
+              - generic:
+                - generic: 描述发生了什么
+                - textbox:
+                  - /placeholder: 客观地描述事件的经过…
+                  - text: 她来我家，晚上要回去，我说我送你，走到门口我肚子有点疼，我说「没事我可以憋会儿，走吧」然后她就不开心了
+                - generic: 你的信息
+                - generic:
+                  - generic: INTP
+                  - generic: 双鱼座
+                  - generic:
+                    - generic: 男
+                    - generic: 女
+                - generic: 对方的信息
+                - generic:
+                  - generic: ISFJ
+                  - generic: 射手座
+                  - generic:
+                    - generic: 男
+                    - generic: 女
+                - generic: 分析根本原因
+    - generic [ref=f10e84]:
+      - generic [ref=f10e85]:
+        - generic [ref=f10e86]: T
+        - generic [ref=f10e88]: testqa
+        - generic [ref=f10e89]: testqa_20260713@test.com
+      - generic [ref=f10e90]:
+        - generic [ref=f10e91]: 个人信息
+        - generic [ref=f10e92]:
+          - generic [ref=f10e93]: MBTI 类型
+          - generic [ref=f10e94]:
+            - generic [ref=f10e95] [cursor=pointer]:
+              - generic [ref=f10e96]: 选择 MBTI
+              - generic [ref=f10e97]: ▲
+            - generic [ref=f10e146]:
+              - generic [ref=f10e147] [cursor=pointer]: INTJ
+              - generic [ref=f10e149] [cursor=pointer]: INTP
+              - generic [ref=f10e151] [cursor=pointer]: ENTJ
+              - generic [ref=f10e153] [cursor=pointer]: ENTP
+              - generic [ref=f10e155] [cursor=pointer]: INFJ
+              - generic [ref=f10e157] [cursor=pointer]: INFP
+              - generic [ref=f10e159] [cursor=pointer]: ENFJ
+              - generic [ref=f10e161] [cursor=pointer]: ENFP
+              - generic [ref=f10e163] [cursor=pointer]: ISTJ
+              - generic [ref=f10e165] [cursor=pointer]: ISFJ
+              - generic [ref=f10e167] [cursor=pointer]: ESTJ
+              - generic [ref=f10e169] [cursor=pointer]: ESFJ
+              - generic [ref=f10e171] [cursor=pointer]: ISTP
+              - generic [ref=f10e173] [cursor=pointer]: ISFP
+              - generic [ref=f10e175] [cursor=pointer]: ESTP
+              - generic [ref=f10e177] [cursor=pointer]: ESFP
+        - generic [ref=f10e98]:
+          - generic [ref=f10e99]: 星座
+          - generic [ref=f10e101] [cursor=pointer]:
+            - generic [ref=f10e102]: 选择星座
+            - generic [ref=f10e103]: ▼
+        - generic [ref=f10e104]:
+          - generic [ref=f10e105]: 性别
+          - generic [ref=f10e106]:
+            - generic [ref=f10e107] [cursor=pointer]: 男
+            - generic [ref=f10e109] [cursor=pointer]: 女
+        - generic [ref=f10e111] [cursor=pointer]: 保存修改
+      - generic [ref=f10e113]:
+        - generic [ref=f10e114]: 伴侣绑定
+        - generic [ref=f10e115]:
+          - generic [ref=f10e116]: 与伴侣绑定后，可以生成专属的关系分析和建议
+          - generic [ref=f10e117]: 生成邀请码
+          - generic [ref=f10e120]: 或
+          - generic [ref=f10e124]:
+            - generic [ref=f10e125]: 输入伴侣的邀请码
+            - generic [ref=f10e126]:
+              - textbox "邀请码" [ref=f10e127]
+              - generic: 绑定
+      - generic [ref=f10e129]:
+        - generic [ref=f10e130]: 设置
+        - generic [ref=f10e131]:
+          - generic [ref=f10e132]: 通知设置
+          - switch [checked] [ref=f10e136] [cursor=pointer]
+        - generic [ref=f10e138]:
+          - generic [ref=f10e139]: 版本信息
+          - generic [ref=f10e140]: v1.0.0
+      - generic [ref=f10e141] [cursor=pointer]: 退出登录
+  - tablist [ref=f10e40]:
+    - tab "🔍 🔍 分析" [ref=f10e42] [cursor=pointer]:
+      - generic [ref=f10e43]:
+        - generic [ref=f10e44]: 🔍
+        - generic [ref=f10e46]: 🔍
+      - generic [ref=f10e48]: 分析
+    - tab "📋 📋 雷区" [ref=f10e50] [cursor=pointer]:
+      - generic [ref=f10e51]:
+        - generic [ref=f10e52]: 📋
+        - generic [ref=f10e54]: 📋
+      - generic [ref=f10e56]: 雷区
+    - tab "📊 📊 仪表盘" [ref=f10e58] [cursor=pointer]:
+      - generic [ref=f10e59]:
+        - generic [ref=f10e60]: 📊
+        - generic [ref=f10e62]: 📊
+      - generic [ref=f10e64]: 仪表盘
+    - tab "🎁 🎁 盲盒" [ref=f10e66] [cursor=pointer]:
+      - generic [ref=f10e67]:
+        - generic [ref=f10e68]: 🎁
+        - generic [ref=f10e70]: 🎁
+      - generic [ref=f10e72]: 盲盒
+    - tab "👤 👤 我的" [active] [selected] [ref=f10e74] [cursor=pointer]:
+      - generic [ref=f10e75]:
+        - generic [ref=f10e76]: 👤
+        - generic [ref=f10e78]: 👤
+      - generic [ref=f10e80]: 我的

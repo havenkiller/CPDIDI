@@ -1,0 +1,84 @@
+- generic [ref=f11e14]:
+  - generic [ref=f11e15]:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic: AI 关系分析
+                - generic: 读懂 TA 为什么生气
+                - generic: 描述你们的矛盾，AI 从性格、星座、性别多维度分析根本原因
+                - generic: 开始分析
+              - generic:
+                - generic: 💡 试试这个案例
+                - generic: 「我说我可以憋会儿，咱们走吧」—— 然后她生气了，为什么？
+    - generic [ref=f11e76]:
+      - generic [ref=f11e77]:
+        - generic [ref=f11e78]: T
+        - generic [ref=f11e80]: testqa
+        - generic [ref=f11e81]: testqa_20260713@test.com
+      - generic [ref=f11e82]:
+        - generic [ref=f11e83]: 个人信息
+        - generic [ref=f11e84]:
+          - generic [ref=f11e85]: MBTI 类型
+          - generic [ref=f11e87] [cursor=pointer]:
+            - generic [ref=f11e88]: ENFP
+            - generic [ref=f11e89]: ▼
+        - generic [ref=f11e90]:
+          - generic [ref=f11e91]: 星座
+          - generic [ref=f11e93] [cursor=pointer]:
+            - generic [ref=f11e94]: 选择星座
+            - generic [ref=f11e95]: ▼
+        - generic [ref=f11e96]:
+          - generic [ref=f11e97]: 性别
+          - generic [ref=f11e98]:
+            - generic [ref=f11e99] [cursor=pointer]: 男
+            - generic [ref=f11e101] [cursor=pointer]: 女
+        - generic [ref=f11e103] [cursor=pointer]: 保存修改
+      - generic [ref=f11e105]:
+        - generic [ref=f11e106]: 伴侣绑定
+        - generic [ref=f11e107]:
+          - generic [ref=f11e108]: 与伴侣绑定后，可以生成专属的关系分析和建议
+          - generic [ref=f11e109]: 生成邀请码
+          - generic [ref=f11e112]: 或
+          - generic [ref=f11e116]:
+            - generic [ref=f11e117]: 输入伴侣的邀请码
+            - generic [ref=f11e118]:
+              - textbox "邀请码" [ref=f11e119]
+              - generic: 绑定
+      - generic [ref=f11e121]:
+        - generic [ref=f11e122]: 设置
+        - generic [ref=f11e123]:
+          - generic [ref=f11e124]: 通知设置
+          - switch [checked] [ref=f11e128] [cursor=pointer]
+        - generic [ref=f11e130]:
+          - generic [ref=f11e131]: 版本信息
+          - generic [ref=f11e132]: v1.0.0
+      - generic [ref=f11e133] [cursor=pointer]: 退出登录
+  - tablist [ref=f11e32]:
+    - tab "🔍 🔍 分析" [ref=f11e34] [cursor=pointer]:
+      - generic [ref=f11e35]:
+        - generic [ref=f11e36]: 🔍
+        - generic [ref=f11e38]: 🔍
+      - generic [ref=f11e40]: 分析
+    - tab "📋 📋 雷区" [ref=f11e42] [cursor=pointer]:
+      - generic [ref=f11e43]:
+        - generic [ref=f11e44]: 📋
+        - generic [ref=f11e46]: 📋
+      - generic [ref=f11e48]: 雷区
+    - tab "📊 📊 仪表盘" [ref=f11e50] [cursor=pointer]:
+      - generic [ref=f11e51]:
+        - generic [ref=f11e52]: 📊
+        - generic [ref=f11e54]: 📊
+      - generic [ref=f11e56]: 仪表盘
+    - tab "🎁 🎁 盲盒" [ref=f11e58] [cursor=pointer]:
+      - generic [ref=f11e59]:
+        - generic [ref=f11e60]: 🎁
+        - generic [ref=f11e62]: 🎁
+      - generic [ref=f11e64]: 盲盒
+    - tab "👤 👤 我的" [active] [selected] [ref=f11e66] [cursor=pointer]:
+      - generic [ref=f11e67]:
+        - generic [ref=f11e68]: 👤
+        - generic [ref=f11e70]: 👤
+      - generic [ref=f11e72]: 我的

@@ -1,0 +1,16 @@
+[     123ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:2104
+[     152ms] [LOG] Running application "main" with appParams:
+ {rootTag: #root, hydrate: undefined} 
+Development-level warnings: ON.
+Performance optimizations: OFF. @ http://localhost:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:2104
+[     295ms] [VERBOSE] [DOM] Password field is not contained in a form: (More info: https://goo.gl/9p2vKq) %o @ http://localhost:8081/:0
+[  230731ms] [WARNING] props.pointerEvents is deprecated. Use style.pointerEvents @ http://localhost:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:2104
+[  622197ms] SyntaxError: D:\workplace\ClaudeCodeworkplace\CPdidi\src\navigation\AppNavigator.tsx: Identifier 'MinefieldScreen' has already been declared. (26:9)
+
+  24 | }
+  25 |
+> 26 | function MinefieldScreen() { return <PlaceholderScreen title="雷区记录" />; }
+     |          ^
+  27 | function DashboardScreen() { return <PlaceholderScreen title="关系仪表盘" />; }
+  28 | function BlindBoxScreen() { return <PlaceholderScreen title="盲盒惩罚" />; }
+  29 | function ProfileScreen() { return <PlaceholderScreen title="个人中心" />; }
