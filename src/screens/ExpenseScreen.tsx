@@ -7,10 +7,7 @@ import { useColors, spacing, radius, shadows } from '../theme';
 import { formatDate } from '../utils/date';
 import * as api from '../services/api';
 import { showConfirm } from '../utils/confirm';
-import {
-  ICON_EXPENSE_WALLET, ICON_EXPENSE_CHECK, ICON_EXPENSE_EMPTY, ICON_EXPENSE_LOCK,
-  EXPENSE_CATEGORY_ICONS, AppIcon, CategoryIcon,
-} from '../utils/icons';
+import { Icon, CategoryIcon } from '../utils/icons';
 import { SwipeableRow } from '../components/SwipeableRow';
 
 const CATEGORIES = ['餐饮', '购物', '交通', '娱乐', '住宿', '其他'];
@@ -164,7 +161,7 @@ export default function ExpenseScreen() {
     <View style={[styles.container, { backgroundColor: colors.bg }]}>
       <View style={styles.header}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-          <AppIcon source={ICON_EXPENSE_WALLET} size={28} />
+          <Icon name="wallet-outline" size={28} />
           <Text style={[styles.headerTitle, { color: colors.textPrimary }]}>AA记账</Text>
         </View>
         <Text style={[styles.headerSub, { color: colors.textSecondary }]}>清清楚楚，明明白白</Text>
@@ -182,7 +179,7 @@ export default function ExpenseScreen() {
           </View>
           <View style={[styles.summaryDivider, { backgroundColor: colors.divider }]} />
           <View style={styles.settlementRow}>
-            <AppIcon source={summary.settlement === 0 ? ICON_EXPENSE_CHECK : ICON_EXPENSE_CHECK} size={18} />
+            <Icon name="checkmark-circle-outline" size={18} />
             <Text style={[styles.settlementLabel, { color: colors.textPrimary }]}> {summary.settlement_label}</Text>
           </View>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: spacing.sm }}>
@@ -220,7 +217,7 @@ export default function ExpenseScreen() {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => fetchData(true)} tintColor={colors.primary} />}
         ListEmptyComponent={
           <View style={styles.empty}>
-            <View style={{ marginBottom: spacing.lg }}><AppIcon source={ICON_EXPENSE_EMPTY} size={48} /></View>
+            <View style={{ marginBottom: spacing.lg }}><Icon name="file-tray-outline" size={48} /></View>
             <Text style={[styles.emptyText, { color: colors.textPrimary }]}>暂无记账记录</Text>
           </View>
         }
@@ -237,7 +234,7 @@ export default function ExpenseScreen() {
 
               <View style={styles.modalTitleRow}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
-                  <AppIcon source={ICON_EXPENSE_WALLET} size={22} />
+                  <Icon name="wallet-outline" size={22} />
                   <Text style={[styles.modalTitle, { color: colors.textPrimary }]}>记一笔</Text>
                 </View>
                 <TouchableOpacity style={[styles.closeBtn, { backgroundColor: colors.bg }]} onPress={() => { setShowAddModal(false); resetForm(); }}>

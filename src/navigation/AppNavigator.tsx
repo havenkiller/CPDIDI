@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { View, Text, Image } from 'react-native';
+import { View } from 'react-native';
 
 import HomeScreen from '../screens/HomeScreen';
 import MinefieldScreen from '../screens/MinefieldScreen';
@@ -19,37 +19,29 @@ import { getToken, setToken } from '../services/api';
 import * as api from '../services/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SkeletonCard } from '../components';
-import {
-  ICON_TAB_ANALYZE,
-  ICON_TAB_MINEFIELD,
-  ICON_TAB_DASHBOARD,
-  ICON_TAB_PROFILE_MALE,
-  ICON_TAB_PROFILE_FEMALE,
-  ICON_TAB_MORE,
-} from '../utils/icons';
+import { Icon } from '../utils/icons';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 const MoreStack = createNativeStackNavigator();
 
-const TAB_ICONS: Record<string, any> = {
-  '分析': ICON_TAB_ANALYZE,
-  '雷区': ICON_TAB_MINEFIELD,
-  '仪表盘': ICON_TAB_DASHBOARD,
-  '更多': ICON_TAB_MORE,
-};
-
-function TabIcon({ label, gender, focused }: { label: string; gender?: string; focused?: boolean }) {
+function TabIcon({ routeName, focused }: { routeName: string; focused: boolean }) {
   const colors = useColors();
-  const tintColor = focused ? colors.tabBarActive : colors.tabBarInactive;
-  const imgStyle = { width: 28, height: 28, tintColor };
-  if (label === '我的') {
-    const src = gender === '女' ? ICON_TAB_PROFILE_FEMALE : ICON_TAB_PROFILE_MALE;
-    return <Image source={src} style={imgStyle} />;
-  }
-  const src = TAB_ICONS[label];
-  if (!src) return <Text style={{ fontSize: 20 }}>●</Text>;
-  return <Image source={src} style={imgStyle} />;
+  const iconSize = 26;
+  const color = focused ? colors.tabBarActive : colors.tabBarInactive;
+
+  const iconMap: Record<string, string> = {
+    '分析': focused ? 'analytics' : 'analytics-outline',
+    '雷区': focused ? 'flash' : 'flash-outline',
+    '仪表盘': focused ? 'grid' : 'grid-outline',
+    '我的': focused ? 'person' : 'person-outline',
+    '更多': focused ? 'ellipsis-horizontal' : 'ellipsis-horizontal-outline',
+  };
+
+  const iconName = iconMap[routeName];
+  if (!iconName) return null;
+
+  return <Icon name={iconName} size={iconSize} color={color} />;
 }
 
 function MoreStackScreen() {
@@ -88,12 +80,15 @@ function MainTabs() {
 
   return (
     <Tab.Navigator
-      screenOptions={{
+      screenOptions={({ route }) => ({
         headerShown: false,
         tabBarShowLabel: true,
         tabBarLabelStyle: { fontSize: 11, fontWeight: '600', marginTop: 2 },
         tabBarActiveTintColor: colors.tabBarActive,
         tabBarInactiveTintColor: colors.tabBarInactive,
+        tabBarIcon: ({ focused }) => (
+          <TabIcon routeName={route.name} focused={focused} />
+        ),
         tabBarStyle: {
           backgroundColor: colors.tabBarBg,
           borderTopColor: colors.tabBarBorder,
@@ -101,7 +96,7 @@ function MainTabs() {
           paddingBottom: 8,
           paddingTop: 4,
         },
-      }}
+      })}
     >
       {[
         { name: '分析', comp: HomeScreen },
@@ -110,12 +105,7 @@ function MainTabs() {
         { name: '我的', comp: ProfileScreen },
         { name: '更多', comp: MoreStackScreen },
       ].map(({ name, comp }) => (
-        <Tab.Screen
-          key={name}
-          name={name}
-          component={comp}
-          options={{ tabBarIcon: ({ focused }) => <TabIcon label={name} gender={userGender} focused={focused} /> }}
-        />
+        <Tab.Screen key={name} name={name} component={comp} />
       ))}
     </Tab.Navigator>
   );

@@ -5,14 +5,15 @@ import {
   ScrollView,
   TouchableOpacity,
   StyleSheet,
-  ActivityIndicator,
   RefreshControl,
 } from 'react-native';
-import { useColors, spacing, radius, shadows, HEADER_TOP } from '../theme';
-import { Ionicons, MaterialCommunityIcons } from '../utils/icons';
+import { useColors, spacing, radius, shadows, HEADER_TOP, createTypography } from '../theme';
+import { Icon } from '../utils/icons';
 import * as api from '../services/api';
 import { showConfirm } from '../utils/confirm';
-import { AnimatedPressable, FadeInView, SkeletonCard, SkeletonParagraph, SwipeableRow } from '../components';
+import { AnimatedPressable, FadeInView, SkeletonCard, SkeletonParagraph, SwipeableRow, Card, EmptyState, ErrorState, Button, Badge } from '../components';
+import { globalStyles } from '../theme/globalStyles';
+import { TAG_COLORS, TAG_BAR_COLORS } from '../constants';
 
 // ===== Types =====
 interface DashboardData {
@@ -25,21 +26,12 @@ interface DashboardData {
   latest_analysis: any;
 }
 
-const TAG_COLORS: Record<string, string> = {
-  '沟通方式': '#E8735A', '安全感': '#8B6B9D', '被忽视': '#E85A5A',
-  '情绪价值': '#FF6B8A', '独立性': '#6BB5B5', '信任': '#6BBF75',
-  '期待落差': '#FFB347', '表达方式': '#E8735A', '尊重': '#6BB5B5',
-  '关心': '#6BBF75', '理解': '#8B6B9D', '陪伴': '#6BB5B5',
-  '金钱观': '#E8735A', '家庭观念': '#FFB347', '生活习惯': '#6BB5B5',
-  '未来规划': '#8B6B9D', '付出感': '#FF6B8A',
-};
-
 // ======================================================================
 // Circular Progress
 // ======================================================================
 
-function CircularProgress({ score, size = 150, strokeWidth = 14, colors }: {
-  score: number; size?: number; strokeWidth?: number; colors: any;
+function CircularProgress({ score, size = 150, strokeWidth = 14, colors, typo }: {
+  score: number; size?: number; strokeWidth?: number; colors: any; typo: any;
 }) {
   const clamped = Math.min(100, Math.max(0, score));
   const r = size / 2;
@@ -58,8 +50,8 @@ function CircularProgress({ score, size = 150, strokeWidth = 14, colors }: {
         <View style={[circStyles.inner, { width: size, height: size, borderRadius: r, borderWidth: strokeWidth, borderColor: arcColor, top: 0, left: 0, transform: [{ rotate: `${leftDeg}deg` }] }]} />
       </View>
       <View style={[circStyles.center, { top: strokeWidth * 1.6, left: strokeWidth * 1.6, width: size - strokeWidth * 3.2, height: size - strokeWidth * 3.2, borderRadius: r - strokeWidth * 1.6, backgroundColor: colors.card }]}>
-        <Text style={[circStyles.scoreNum, { color: arcColor }]}>{clamped}</Text>
-        <Text style={[circStyles.scoreUnit, { color: colors.textSecondary }]}>分</Text>
+        <Text style={[typo.displayLarge, { color: arcColor }]}>{clamped}</Text>
+        <Text style={{ fontSize: 12, marginTop: 2, color: colors.textSecondary }}>分</Text>
       </View>
     </View>
   );
@@ -71,26 +63,23 @@ const circStyles = StyleSheet.create({
   clip: { position: 'absolute', overflow: 'hidden' },
   inner: { position: 'absolute' },
   center: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },
-  scoreNum: { fontSize: 36, fontWeight: '700' },
-  scoreUnit: { fontSize: 12, marginTop: 2 },
 });
 
 // ======================================================================
 // Stat Card
 // ======================================================================
 
-function StatCard({ iconName, label, value, colors }: { iconName: string; label: string; value: number; colors: any }) {
+function StatCard({ iconName, label, value, colors, typo }: { iconName: string; label: string; value: number; colors: any; typo: any }) {
   return (
-    <View style={[statStyles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-      <Ionicons name={iconName as any} size={22} color={colors.primary} style={{ marginBottom: spacing.sm }} />
+    <Card variant="elevated" style={{ flex: 1, alignItems: 'center' }}>
+      <Icon name={iconName} size={22} color={colors.primary} style={{ marginBottom: spacing.sm }} />
       <Text style={[statStyles.value, { color: colors.textPrimary }]}>{value}</Text>
       <Text style={[statStyles.label, { color: colors.textSecondary }]}>{label}</Text>
-    </View>
+    </Card>
   );
 }
 
 const statStyles = StyleSheet.create({
-  card: { flex: 1, borderRadius: 16, padding: spacing.lg, alignItems: 'center', borderWidth: 1, ...shadows.sm },
   value: { fontSize: 28, fontWeight: '700' },
   label: { fontSize: 12, marginTop: spacing.xs },
 });
@@ -100,8 +89,7 @@ const statStyles = StyleSheet.create({
 // ======================================================================
 
 function getTagColor(tag: string, index: number): string {
-  const fallbackColors = ['#E8735A', '#8B6B9D', '#6BB5B5', '#FF6B8A', '#FFB347', '#6BBF75', '#E85A5A'];
-  return TAG_COLORS[tag] || fallbackColors[index % fallbackColors.length];
+  return TAG_COLORS[tag] || TAG_BAR_COLORS[index % TAG_BAR_COLORS.length];
 }
 
 function TagBar({ tag, count, maxCount, index, colors }: {
@@ -140,17 +128,18 @@ const tagBarStyles = StyleSheet.create({
 
 function PatternWarning({ tag, count, colors }: { tag: string; count: number; colors: any }) {
   return (
-    <View style={[patternStyles.card, { borderLeftColor: colors.warning }]}>
-      <Ionicons name="warning-outline" size={16} color={colors.warning} style={{ marginRight: spacing.sm, marginTop: 2 }} />
-      <Text style={[patternStyles.text, { color: colors.textPrimary }]}>
-        注意！你们在 <Text style={[patternStyles.highlight, { color: colors.warning }]}>{tag}</Text> 问题上反复踩雷 ({count}次)
-      </Text>
-    </View>
+    <Card variant="outlined" accentColor={colors.warning} style={{ marginBottom: spacing.md }}>
+      <View style={{ flexDirection: 'row', alignItems: 'flex-start' }}>
+        <Icon name="warning-outline" size={16} color={colors.warning} style={{ marginRight: spacing.sm, marginTop: 2 }} />
+        <Text style={[patternStyles.text, { color: colors.textPrimary }]}>
+          注意！你们在 <Text style={[patternStyles.highlight, { color: colors.warning }]}>{tag}</Text> 问题上反复踩雷 ({count}次)
+        </Text>
+      </View>
+    </Card>
   );
 }
 
 const patternStyles = StyleSheet.create({
-  card: { backgroundColor: '#FFF3E0', borderRadius: 12, padding: spacing.lg, marginBottom: spacing.md, flexDirection: 'row', alignItems: 'flex-start', borderLeftWidth: 1 },
   text: { fontSize: 14, lineHeight: 24, flex: 1 },
   highlight: { fontWeight: '700' },
 });
@@ -180,6 +169,7 @@ const hStyles = StyleSheet.create({
 
 export default function DashboardScreen() {
   const colors = useColors();
+  const typo = createTypography(colors);
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -253,9 +243,11 @@ export default function DashboardScreen() {
   if (!hasToken) {
     return (
       <View style={[styles.center, { backgroundColor: colors.bgSecondary }]}>
-        <Ionicons name="lock-closed-outline" size={48} color={colors.textLight} style={{ marginBottom: spacing.lg }} />
-        <Text style={[styles.emptyTitle, { color: colors.textPrimary }]}>请先登录</Text>
-        <Text style={[styles.emptySub, { color: colors.textSecondary }]}>登录后查看关系仪表盘数据</Text>
+        <EmptyState
+          icon="lock-closed-outline"
+          title="请先登录"
+          description="登录后查看关系仪表盘数据"
+        />
       </View>
     );
   }
@@ -279,12 +271,7 @@ export default function DashboardScreen() {
   if (error && !data) {
     return (
       <View style={[styles.center, { backgroundColor: colors.bgSecondary }]}>
-        <Ionicons name="alert-circle-outline" size={48} color={colors.error} style={{ marginBottom: spacing.lg }} />
-        <Text style={[styles.emptyTitle, { color: colors.textPrimary }]}>加载失败</Text>
-        <Text style={[styles.emptySub, { color: colors.textSecondary }]}>{error}</Text>
-        <TouchableOpacity style={[styles.retryBtn, { backgroundColor: colors.primary }]} onPress={() => fetchDashboard()} accessibilityLabel="重新加载">
-          <Text style={styles.retryBtnText}>重试</Text>
-        </TouchableOpacity>
+        <ErrorState message={error} onRetry={() => fetchDashboard()} />
       </View>
     );
   }
@@ -292,9 +279,11 @@ export default function DashboardScreen() {
   if (!data) {
     return (
       <View style={[styles.center, { backgroundColor: colors.bgSecondary }]}>
-        <Ionicons name="bar-chart-outline" size={48} color={colors.textLight} style={{ marginBottom: spacing.lg }} />
-        <Text style={[styles.emptyTitle, { color: colors.textPrimary }]}>暂无数据</Text>
-        <Text style={[styles.emptySub, { color: colors.textSecondary }]}>完成冲突分析后，数据会出现在这里</Text>
+        <EmptyState
+          icon="bar-chart-outline"
+          title="暂无数据"
+          description="完成冲突分析后，数据会出现在这里"
+        />
       </View>
     );
   }
@@ -305,7 +294,7 @@ export default function DashboardScreen() {
 
   return (
     <ScrollView
-      style={[styles.container, { backgroundColor: colors.bgSecondary }]}
+      style={[globalStyles.fill, { backgroundColor: colors.bgSecondary }]}
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => fetchDashboard(true)} tintColor={colors.primary} />}
@@ -313,11 +302,11 @@ export default function DashboardScreen() {
       {/* Header */}
       <FadeInView>
         <View style={styles.header}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-            <Ionicons name="bar-chart-outline" size={28} color={colors.textPrimary} />
-            <Text style={[styles.headerTitle, { color: colors.textPrimary }]}>关系仪表盘</Text>
+          <View style={globalStyles.centerRow}>
+            <Icon name="bar-chart-outline" size={28} color={colors.textPrimary} />
+            <Text style={[typo.heroTitle, { marginLeft: spacing.sm }]}>关系仪表盘</Text>
           </View>
-          <Text style={[styles.headerSub, { color: colors.textSecondary }]}>
+          <Text style={[typo.heroSubtitle, { marginTop: spacing.xs }]}>
             你们已累计记录了 <Text style={[styles.headerHighlight, { color: colors.primary }]}>{data.total_conflicts}</Text> 次冲突分析
           </Text>
         </View>
@@ -325,23 +314,23 @@ export default function DashboardScreen() {
 
       {/* Health Score Card */}
       <FadeInView delay={100}>
-        <View style={[styles.healthCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
-          <Text style={[styles.healthLabel, { color: colors.textPrimary }]}>关系健康度</Text>
+        <Card variant="elevated" style={{ alignItems: 'center', marginBottom: spacing.xl, ...shadows.md }}>
+          <Text style={[typo.cardTitle, { marginBottom: spacing.lg }]}>关系健康度</Text>
           <View style={styles.healthRingArea}>
-            <CircularProgress score={data.health_score} colors={colors} />
+            <CircularProgress score={data.health_score} colors={colors} typo={typo} />
           </View>
-          <Text style={[styles.healthHint, { color: colors.textSecondary }]}>
+          <Text style={[typo.bodySecondary, { textAlign: 'center', lineHeight: 22, marginTop: spacing.sm }]}>
             {data.health_score > 70 ? '关系状态良好，继续保持 💕' : data.health_score >= 40 ? '关系存在一定摩擦，多多沟通 🌱' : '关系需要关注，建议坦诚交流 ❤️'}
           </Text>
-        </View>
+        </Card>
       </FadeInView>
 
       {/* Stats Row */}
       <FadeInView delay={200}>
         <View style={styles.statsRow}>
-          <StatCard iconName="calendar-outline" label="本周冲突" value={data.this_week} colors={colors} />
-          <StatCard iconName="calendar-outline" label="本月冲突" value={data.this_month} colors={colors} />
-          <StatCard iconName="clipboard-outline" label="总冲突" value={data.total_conflicts} colors={colors} />
+          <StatCard iconName="calendar-outline" label="本周冲突" value={data.this_week} colors={colors} typo={typo} />
+          <StatCard iconName="calendar-outline" label="本月冲突" value={data.this_month} colors={colors} typo={typo} />
+          <StatCard iconName="clipboard-outline" label="总冲突" value={data.total_conflicts} colors={colors} typo={typo} />
         </View>
       </FadeInView>
 
@@ -350,16 +339,16 @@ export default function DashboardScreen() {
         <FadeInView delay={300}>
           <TouchableOpacity style={[styles.anniversaryCard, { backgroundColor: colors.card, borderColor: colors.love + '30' }]} accessibilityLabel={`纪念日: ${nextAnniversary.name}`}>
             <View style={styles.anniversaryHeader}>
-              <Ionicons name="heart" size={36} color={colors.love} />
+              <Icon name="heart" size={36} color={colors.love} />
               <View>
-                <Text style={[styles.anniversaryName, { color: colors.textPrimary }]}>{nextAnniversary.name}</Text>
-                <Text style={[styles.anniversarySince, { color: colors.textSecondary }]}>在一起 {nextAnniversary.days_since} 天</Text>
+                <Text style={[typo.cardTitle]}>{nextAnniversary.name}</Text>
+                <Text style={[typo.bodySecondary, { marginTop: 2 }]}>在一起 {nextAnniversary.days_since} 天</Text>
               </View>
             </View>
             {nextAnniversary.days_until === 0 ? (
               <View style={[styles.anniversaryToday, { backgroundColor: colors.love + '20' }]}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
-                  <Ionicons name="gift-outline" size={22} color={colors.love} />
+                <View style={globalStyles.centerRow}>
+                  <Icon name="gift-outline" size={22} color={colors.love} style={{ marginRight: spacing.xs }} />
                   <Text style={[styles.anniversaryTodayText, { color: colors.love }]}>就是今天！</Text>
                 </View>
               </View>
@@ -382,12 +371,12 @@ export default function DashboardScreen() {
       {data.top_tags.length > 0 && (
         <FadeInView delay={350}>
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>常见矛盾类型</Text>
-            <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+            <Text style={[typo.sectionTitle, { marginBottom: spacing.md }]}>常见矛盾类型</Text>
+            <Card variant="outlined">
               {data.top_tags.map((item, i) => (
                 <TagBar key={item.tag} tag={item.tag} count={item.count} maxCount={maxTagCount} index={i} colors={colors} />
               ))}
-            </View>
+            </Card>
           </View>
         </FadeInView>
       )}
@@ -396,9 +385,9 @@ export default function DashboardScreen() {
       {repeatedPatterns.length > 0 && (
         <FadeInView delay={400}>
           <View style={styles.section}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginBottom: spacing.md }}>
-              <Ionicons name="warning-outline" size={18} color={colors.warning} />
-              <Text style={[styles.sectionTitle, { color: colors.textPrimary, marginBottom: 0 }]}>反复踩雷提醒</Text>
+            <View style={[globalStyles.centerRow, { marginBottom: spacing.md }]}>
+              <Icon name="warning-outline" size={18} color={colors.warning} style={{ marginRight: spacing.xs }} />
+              <Text style={[typo.sectionTitle, { marginBottom: 0 }]}>反复踩雷提醒</Text>
             </View>
             {repeatedPatterns.map((item) => (
               <PatternWarning key={item.tag} tag={item.tag} count={item.count} colors={colors} />
@@ -415,42 +404,35 @@ export default function DashboardScreen() {
       {/* Weekly Report */}
       <FadeInView delay={450}>
         <View style={styles.section}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginBottom: spacing.md }}>
-            <Ionicons name="document-text-outline" size={18} color={colors.textPrimary} />
-            <Text style={[styles.sectionTitle, { color: colors.textPrimary, marginBottom: 0 }]}>周报</Text>
+          <View style={[globalStyles.centerRow, { marginBottom: spacing.md }]}>
+            <Icon name="document-text-outline" size={18} color={colors.textPrimary} style={{ marginRight: spacing.xs }} />
+            <Text style={[typo.sectionTitle, { marginBottom: 0 }]}>周报</Text>
           </View>
-          <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <Card variant="outlined">
             {!report ? (
               <>
-                <Text style={[styles.reportDesc, { color: colors.textSecondary }]}>生成本周关系报告，查看 AI 对你们关系的整体分析和建议</Text>
-                <AnimatedPressable style={[styles.reportBtn, { backgroundColor: colors.secondary }, generating && styles.reportBtnDisabled]} onPress={handleGenerate} disabled={generating} pressScale={0.97} accessibilityLabel="生成本周报告">
-                  {generating ? (
-                    <View style={styles.reportBtnInner}>
-                      <ActivityIndicator size="small" color={colors.textWhite} />
-                      <Text style={styles.reportBtnText}>{'  生成中…'}</Text>
-                    </View>
-                  ) : (
-                    <Text style={styles.reportBtnText}>生成本周报告</Text>
-                  )}
-                </AnimatedPressable>
+                <Text style={[typo.bodySecondary, { marginBottom: spacing.lg }]}>生成本周关系报告，查看 AI 对你们关系的整体分析和建议</Text>
+                <Button title={generating ? '生成中…' : '生成本周报告'} onPress={handleGenerate} loading={generating} />
               </>
             ) : (
               <>
-                <TouchableOpacity style={styles.reportToggle} onPress={() => setShowReport(!showReport)} accessibilityLabel={showReport ? '收起报告' : '展开报告'}>
-                  <Text style={[styles.reportToggleTitle, { color: colors.textPrimary }]}>{showReport ? '▼' : '▶'} {report.title || '本周关系报告'}</Text>
-                  {report.created_at && <Text style={[styles.reportToggleDate, { color: colors.textLight }]}>{new Date(report.created_at).toLocaleDateString('zh-CN')}</Text>}
+                <TouchableOpacity style={reportToggleStyles.row} onPress={() => setShowReport(!showReport)} accessibilityLabel={showReport ? '收起报告' : '展开报告'}>
+                  <Text style={[typo.cardTitle, globalStyles.fill] as any}>{showReport ? '▼' : '▶'} {report.title || '本周关系报告'}</Text>
+                  {report.created_at && <Text style={[typo.caption]}>{new Date(report.created_at).toLocaleDateString('zh-CN')}</Text>}
                 </TouchableOpacity>
                 {showReport && (
                   <View style={[styles.reportBody, { borderTopColor: colors.divider }]}>
-                    {reportText ? <Text style={[styles.reportText, { color: colors.textPrimary }]}>{reportText}</Text> : <Text style={[styles.reportEmpty, { color: colors.textLight }]}>暂无报告内容，请尝试重新生成</Text>}
-                    <AnimatedPressable style={styles.reportRegen} onPress={handleGenerate} disabled={generating} pressScale={0.95} accessibilityLabel="重新生成报告">
-                      {generating ? <ActivityIndicator size="small" color={colors.secondary} /> : <Text style={[styles.reportRegenText, { color: colors.secondary }]}>重新生成</Text>}
-                    </AnimatedPressable>
+                    {reportText ? (
+                      <Text style={[typo.body, { lineHeight: 24 }]}>{reportText}</Text>
+                    ) : (
+                      <Text style={[typo.caption, { fontStyle: 'italic' }]}>暂无报告内容，请尝试重新生成</Text>
+                    )}
+                    <Button title="重新生成" variant="ghost" onPress={handleGenerate} loading={generating} style={{ alignSelf: 'flex-end', marginTop: spacing.lg }} />
                   </View>
                 )}
               </>
             )}
-          </View>
+          </Card>
         </View>
       </FadeInView>
 
@@ -458,12 +440,12 @@ export default function DashboardScreen() {
       {hasLatest && (
         <FadeInView delay={500}>
           <View style={styles.section}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginBottom: spacing.md }}>
-              <MaterialCommunityIcons name="pin" size={18} color={colors.textPrimary} />
-              <Text style={[styles.sectionTitle, { color: colors.textPrimary, marginBottom: 0 }]}>最近分析</Text>
+            <View style={[globalStyles.centerRow, { marginBottom: spacing.md }]}>
+              <Icon name="pin" library="MaterialCommunityIcons" size={18} color={colors.textPrimary} style={{ marginRight: spacing.xs }} />
+              <Text style={[typo.sectionTitle, { marginBottom: 0 }]}>最近分析</Text>
             </View>
             {showLatest ? (
-              <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+              <Card variant="outlined">
                 <SwipeableRow onDelete={handleDeleteLatest}>
                   <View>
                     {data.latest_analysis.description && (
@@ -473,7 +455,7 @@ export default function DashboardScreen() {
                       <Text style={[styles.latestPreview, { color: colors.textSecondary }]} numberOfLines={3}>{data.latest_analysis.root_cause}</Text>
                     )}
                     {data.latest_analysis.tags?.length > 0 && (
-                      <View style={styles.latestTags}>
+                      <View style={[globalStyles.row, globalStyles.wrap, { gap: spacing.xs, marginBottom: spacing.sm }]}>
                         {data.latest_analysis.tags.slice(0, 4).map((tag: string, idx: number) => (
                           <View key={`tag-${idx}-${tag}`} style={[styles.latestTag, { backgroundColor: getTagColor(tag, idx) + '20' }]}>
                             <Text style={[styles.latestTagText, { color: getTagColor(tag, idx) }]}>{tag}</Text>
@@ -482,20 +464,20 @@ export default function DashboardScreen() {
                       </View>
                     )}
                     {data.latest_analysis.created_at && (
-                      <Text style={[styles.latestDate, { color: colors.textLight }]}>
+                      <Text style={[typo.caption, { marginTop: spacing.xs }]}>
                         {new Date(data.latest_analysis.created_at).toLocaleDateString('zh-CN', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                       </Text>
                     )}
                   </View>
                 </SwipeableRow>
-              </View>
+              </Card>
             ) : (
               <TouchableOpacity
                 style={[styles.undoCard, { backgroundColor: colors.card, borderColor: colors.border }]}
                 onPress={() => setShowLatest(true)}
                 activeOpacity={0.7}
               >
-                <Ionicons name="refresh-outline" size={18} color={colors.primary} style={{ marginRight: spacing.sm }} />
+                <Icon name="refresh-outline" size={18} color={colors.primary} style={{ marginRight: spacing.sm }} />
                 <Text style={[styles.undoText, { color: colors.primary }]}>已隐藏，点击恢复</Text>
               </TouchableOpacity>
             )}
@@ -505,7 +487,7 @@ export default function DashboardScreen() {
 
       {error ? (
         <View style={[styles.errorBanner, { backgroundColor: colors.primaryLight }]}>
-          <Text style={[styles.errorBannerText, { color: colors.primary }]}>{error}</Text>
+          <Text style={[typo.label, { color: colors.primary, textAlign: 'center' }]}>{error}</Text>
         </View>
       ) : null}
 
@@ -518,58 +500,31 @@ export default function DashboardScreen() {
 // STYLES
 // ======================================================================
 
+const reportToggleStyles = StyleSheet.create({
+  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+});
+
 const styles = StyleSheet.create({
-  container: { flex: 1 },
   content: { padding: spacing.xl },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.xxl },
-  emptyTitle: { fontSize: 20, fontWeight: '700', marginBottom: spacing.sm },
-  emptySub: { fontSize: 15, textAlign: 'center', lineHeight: 24 },
-  loadingText: { fontSize: 14, marginTop: spacing.md },
-  retryBtn: { marginTop: spacing.xl, paddingHorizontal: spacing.xxl, paddingVertical: spacing.md, borderRadius: radius.full },
-  retryBtnText: { fontSize: 16, fontWeight: '600', color: '#fff' },
   header: { paddingTop: HEADER_TOP, paddingBottom: spacing.xl },
-  headerTitle: { fontSize: 28, fontWeight: '700' },
-  headerSub: { fontSize: 15, marginTop: spacing.xs, lineHeight: 24 },
   headerHighlight: { fontWeight: '700' },
-  healthCard: { borderRadius: 16, padding: spacing.xl, alignItems: 'center', marginBottom: spacing.xl, borderWidth: 1, ...shadows.md },
-  healthLabel: { fontSize: 17, fontWeight: '600', marginBottom: spacing.lg },
   healthRingArea: { alignItems: 'center', justifyContent: 'center', marginBottom: spacing.lg },
-  healthHint: { fontSize: 14, fontWeight: '500', textAlign: 'center', lineHeight: 22, marginTop: spacing.sm },
   statsRow: { flexDirection: 'row', gap: spacing.md, marginBottom: spacing.xl },
   anniversaryCard: { borderRadius: 16, padding: spacing.xl, marginBottom: spacing.xl, borderWidth: 1, ...shadows.md },
   anniversaryHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.md },
-  anniversaryEmoji: { fontSize: 36 },
-  anniversaryName: { fontSize: 20, fontWeight: '700' },
-  anniversarySince: { fontSize: 14, marginTop: 2 },
   anniversaryToday: { padding: spacing.md, borderRadius: 12, alignItems: 'center' },
   anniversaryTodayText: { fontSize: 20, fontWeight: '700' },
   anniversaryCountdown: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'center', gap: spacing.xs },
   anniversaryNum: { fontSize: 48, fontWeight: '700' },
   anniversaryLabel: { fontSize: 16 },
   section: { marginBottom: spacing.xl },
-  sectionTitle: { fontSize: 18, fontWeight: '700', marginBottom: spacing.md },
-  card: { borderRadius: 16, padding: spacing.xl, borderWidth: 1, ...shadows.sm },
-  reportDesc: { fontSize: 14, lineHeight: 24, marginBottom: spacing.lg },
-  reportBtn: { borderRadius: 12, paddingVertical: spacing.md, alignItems: 'center', ...shadows.sm },
-  reportBtnDisabled: { opacity: 0.6 },
-  reportBtnInner: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
-  reportBtnText: { fontSize: 16, fontWeight: '600', color: '#fff' },
-  reportToggle: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  reportToggleTitle: { fontSize: 16, fontWeight: '600', flex: 1 },
-  reportToggleDate: { fontSize: 12 },
   reportBody: { marginTop: spacing.lg, borderTopWidth: 1, paddingTop: spacing.lg },
-  reportText: { fontSize: 14, lineHeight: 24 },
-  reportEmpty: { fontSize: 14, fontStyle: 'italic' },
-  reportRegen: { marginTop: spacing.lg, alignSelf: 'flex-end' },
-  reportRegenText: { fontSize: 14, fontWeight: '600' },
   latestDesc: { fontSize: 14, lineHeight: 22, marginBottom: spacing.md },
   latestPreview: { fontSize: 14, lineHeight: 22, marginBottom: spacing.md, fontStyle: 'italic' },
-  latestTags: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, marginBottom: spacing.sm },
   latestTag: { paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.sm },
   latestTagText: { fontSize: 11, fontWeight: '600' },
-  latestDate: { fontSize: 12, marginTop: spacing.xs },
   errorBanner: { borderRadius: 12, padding: spacing.md, marginBottom: spacing.lg },
-  errorBannerText: { fontSize: 13, textAlign: 'center' },
   undoCard: { borderRadius: 16, padding: spacing.lg, borderWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   undoText: { fontSize: 14, fontWeight: '600' },
 });

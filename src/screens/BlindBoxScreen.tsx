@@ -11,11 +11,7 @@ import {
 } from 'react-native';
 import { useColors, spacing, radius, shadows } from '../theme';
 import * as api from '../services/api';
-import {
-  ICON_BLINDBOX_GIFT, ICON_BLINDBOX_CHECK, ICON_BLINDBOX_HOURGLASS,
-  ICON_BLINDBOX_LOCK, ICON_BLINDBOX_CELEBRATION, ICON_BLINDBOX_REFRESH, ICON_BLINDBOX_EMPTY,
-  AppIcon,
-} from '../utils/icons';
+import { Icon } from '../utils/icons';
 
 // ── Types ──
 
@@ -209,7 +205,7 @@ export default function BlindBoxScreen() {
   if (!hasToken) {
     return (
       <View style={[styles.centered, { backgroundColor: colors.bg }]}>
-        <View style={{ marginBottom: spacing.md }}><AppIcon source={ICON_BLINDBOX_LOCK} size={48} /></View>
+        <View style={{ marginBottom: spacing.md }}><Icon name="lock-closed-outline" size={48} color={colors.primary} /></View>
         <Text style={[styles.emptyText, { color: colors.textSecondary }]}>请先登录</Text>
         <Text style={[styles.emptySubtext, { color: colors.textLight }]}>登录后即可使用盲盒惩罚功能</Text>
       </View>
@@ -231,7 +227,7 @@ export default function BlindBoxScreen() {
     <View style={[styles.container, { backgroundColor: colors.bg }]}>
       <View style={[styles.header, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, justifyContent: 'center' }}>
-          <AppIcon source={ICON_BLINDBOX_GIFT} size={28} />
+          <Icon name="gift-outline" size={28} color={colors.primary} />
           <Text style={[styles.headerTitle, { color: colors.textPrimary }]}>盲盒惩罚</Text>
         </View>
         <Text style={[styles.headerSubtitle, { color: colors.textSecondary }]}>给 TA 一点小教训，长记性</Text>
@@ -251,7 +247,7 @@ export default function BlindBoxScreen() {
                 { transform: [{ rotate: shakeRotation }] },
               ]}
             >
-              <AppIcon source={ICON_BLINDBOX_GIFT} size={64} />
+              <Icon name="gift-outline" size={64} color={colors.primary} />
             </Animated.View>
             <Text style={[styles.drawingText, { color: colors.textSecondary }]}>抽取中...</Text>
           </View>
@@ -298,7 +294,7 @@ export default function BlindBoxScreen() {
                   <ActivityIndicator color={colors.textWhite} size="small" />
                 ) : (
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                    <AppIcon source={ICON_BLINDBOX_CHECK} size={18} />
+                    <Icon name="checkmark-circle-outline" size={18} color={colors.primary} />
                     <Text style={styles.completeButtonText}>标记已完成</Text>
                   </View>
                 )}
@@ -306,7 +302,7 @@ export default function BlindBoxScreen() {
             ) : (
               <View style={[styles.completedBadge, { borderColor: colors.success }]}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                  <AppIcon source={ICON_BLINDBOX_CHECK} size={14} />
+                  <Icon name="checkmark-circle-outline" size={14} color={colors.primary} />
                   <Text style={[styles.completedBadgeText, { color: colors.success }]}>
                     已完成
                     {drawnPunishment.completed_at
@@ -325,7 +321,7 @@ export default function BlindBoxScreen() {
 
             {conflictsWithoutPunishment.length === 0 ? (
               <View style={[styles.emptyCard, { backgroundColor: colors.card }]}>
-                <View style={{ marginBottom: spacing.md }}><AppIcon source={ICON_BLINDBOX_CELEBRATION} size={48} /></View>
+                <View style={{ marginBottom: spacing.md }}><Icon name="sparkles-outline" size={48} color={colors.primary} /></View>
                 <Text style={[styles.emptyText, { color: colors.textSecondary }]}>所有冲突都已抽取过惩罚</Text>
                 <Text style={[styles.emptySubtext, { color: colors.textLight }]}>没有待处理的冲突啦～</Text>
               </View>
@@ -372,7 +368,7 @@ export default function BlindBoxScreen() {
             activeOpacity={0.7}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-              <AppIcon source={ICON_BLINDBOX_REFRESH} size={20} />
+              <Icon name="refresh-outline" size={20} color={colors.primary} />
               <Text style={[styles.drawAnotherText, { color: colors.primary }]}>再来一盒</Text>
             </View>
           </TouchableOpacity>
@@ -383,7 +379,7 @@ export default function BlindBoxScreen() {
 
           {punishments.length === 0 ? (
             <View style={[styles.emptyCard, { backgroundColor: colors.card }]}>
-              <View style={{ marginBottom: spacing.md }}><AppIcon source={ICON_BLINDBOX_EMPTY} size={48} /></View>
+              <View style={{ marginBottom: spacing.md }}><Icon name="file-tray-outline" size={48} color={colors.primary} /></View>
               <Text style={[styles.emptyText, { color: colors.textSecondary }]}>暂无惩罚记录</Text>
             </View>
           ) : (
@@ -407,14 +403,14 @@ export default function BlindBoxScreen() {
                   </View>
                   <View style={styles.historyStatus}>
                     {punishment.status === 'completed' ? (
-                      <AppIcon source={ICON_BLINDBOX_CHECK} size={20} />
+                      <Icon name="checkmark-circle-outline" size={20} color={colors.primary} />
                     ) : (
                       <TouchableOpacity
                         onPress={() => completePunishment(punishment.id)}
                         disabled={completing}
                         hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                       >
-                        <AppIcon source={ICON_BLINDBOX_HOURGLASS} size={20} />
+                        <Icon name="hourglass-outline" size={20} color={colors.primary} />
                       </TouchableOpacity>
                     )}
                   </View>

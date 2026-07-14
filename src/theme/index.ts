@@ -9,6 +9,9 @@ export type { ThemeColors, ThemeName, Theme } from './types';
 // Design tokens (static)
 export { spacing, radius, shadows, HEADER_TOP } from './tokens';
 
+// OKLCH color utilities
+export { oklch, hexToOklch } from './oklch';
+
 // Typography factory
 export { createTypography } from './typography';
 

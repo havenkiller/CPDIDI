@@ -9,17 +9,18 @@ import {
   ActivityIndicator,
   Modal,
 } from 'react-native';
-import { useColors, spacing, radius, shadows, HEADER_TOP } from '../theme';
-import { Ionicons, MaterialCommunityIcons } from '../utils/icons';
+import { useColors, spacing, radius, shadows, HEADER_TOP, createTypography } from '../theme';
+import { Icon } from '../utils/icons';
 import { ResultBlock, GenderToggle } from '../utils/components';
 import * as api from '../services/api';
-import { AnimatedPressable, FadeInView, PickerModal } from '../components';
+import { AnimatedPressable, FadeInView, PickerModal, Button, Card } from '../components';
 
 const MBTI_TYPES = ['INTJ', 'INTP', 'ENTJ', 'ENTP', 'INFJ', 'INFP', 'ENFJ', 'ENFP', 'ISTJ', 'ISFJ', 'ESTJ', 'ESFJ', 'ISTP', 'ISFP', 'ESTP', 'ESFP'];
 const ZODIAC_SIGNS = ['白羊座', '金牛座', '双子座', '巨蟹座', '狮子座', '处女座', '天秤座', '天蝎座', '射手座', '摩羯座', '水瓶座', '双鱼座'];
 
 export default function HomeScreen() {
   const colors = useColors();
+  const typo = createTypography(colors);
   const [description, setDescription] = useState('');
   const [selfMBTI, setSelfMBTI] = useState('');
   const [selfZodiac, setSelfZodiac] = useState('');
@@ -165,143 +166,216 @@ export default function HomeScreen() {
 
   return (
     <ScrollView style={[styles.container, { backgroundColor: colors.bgSecondary }]} contentContainerStyle={styles.content}>
+      {/* Hero Section */}
       <View style={styles.hero}>
         <View style={[styles.eyebrow, { backgroundColor: colors.primaryLight }]}>
-          <Text style={[styles.eyebrowText, { color: colors.primary }]}>AI 情感分析</Text>
+          <Text style={[typo.overline, { color: colors.primary }]}>AI 情感分析</Text>
         </View>
-        <Text style={[styles.heroTitle, { color: colors.textPrimary }]}>读懂{'\n'}TA 为什么生气</Text>
-        <Text style={[styles.heroSubtitle, { color: colors.textSecondary }]}>
+        <Text style={[typo.heroTitle, { color: colors.textPrimary }]}>
+          读懂{'\n'}TA 为什么生气
+        </Text>
+        <Text style={[typo.heroSubtitle, { color: colors.textSecondary }]}>
           描述你们的矛盾，AI 从性格、星座、性别多维度分析根本原因
         </Text>
         {!showForm && (
-          <AnimatedPressable style={[styles.ctaButton, { backgroundColor: colors.primary }]} onPress={() => setShowForm(true)} pressScale={0.95} hoverScale={1.03} accessibilityLabel="开始分析">
-            <Text style={styles.ctaButtonText}>开始分析</Text>
+          <AnimatedPressable
+            style={[styles.ctaButton, { backgroundColor: colors.primary }]}
+            onPress={() => setShowForm(true)}
+            pressScale={0.95}
+            hoverScale={1.03}
+            accessibilityLabel="开始分析"
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+              <Icon name="heart-outline" size={20} color="#fff" />
+              <Text style={[typo.button, { color: colors.textWhite }]}>开始分析</Text>
+            </View>
           </AnimatedPressable>
         )}
       </View>
 
+      {/* Input Form */}
       {showForm && (
         <FadeInView>
-          <View style={[styles.formSection, { backgroundColor: colors.card }]}>
-            <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>描述发生了什么</Text>
+          <Card variant="elevated" style={{ marginBottom: spacing.xl }}>
+            <Text style={[typo.sectionTitle, { color: colors.textPrimary, marginBottom: spacing.md }]}>
+              描述发生了什么
+            </Text>
             <TextInput
-              style={[styles.textInput, { borderBottomColor: colors.border, color: colors.textPrimary }]}
+              style={[
+                styles.textInput,
+                {
+                  borderColor: colors.border,
+                  color: colors.textPrimary,
+                  backgroundColor: colors.bg,
+                },
+              ]}
               placeholder="客观地描述事件的经过…"
               placeholderTextColor={colors.textLight}
               multiline
               value={description}
               onChangeText={setDescription}
             />
-            <Text style={[styles.sectionSubtitle, { color: colors.textSecondary }]}>你的信息</Text>
+            <Text style={[typo.label, { color: colors.textSecondary, marginTop: spacing.lg, marginBottom: spacing.sm }]}>
+              你的信息
+            </Text>
             <View style={styles.pickerRow}>
               <PickerModal value={selfMBTI} onChange={setSelfMBTI} options={MBTI_TYPES} placeholder="MBTI" />
               <PickerModal value={selfZodiac} onChange={setSelfZodiac} options={ZODIAC_SIGNS} placeholder="星座" />
               <GenderToggle value={selfGender} onChange={setSelfGender} />
             </View>
-            <Text style={[styles.sectionSubtitle, { color: colors.textSecondary }]}>对方的信息</Text>
+            <Text style={[typo.label, { color: colors.textSecondary, marginTop: spacing.lg, marginBottom: spacing.sm }]}>
+              对方的信息
+            </Text>
             <View style={styles.pickerRow}>
               <PickerModal value={partnerMBTI} onChange={setPartnerMBTI} options={MBTI_TYPES} placeholder="MBTI" />
               <PickerModal value={partnerZodiac} onChange={setPartnerZodiac} options={ZODIAC_SIGNS} placeholder="星座" />
               <GenderToggle value={partnerGender} onChange={setPartnerGender} />
             </View>
-            {error ? <Text style={[styles.errorText, { color: colors.error }]}>{error}</Text> : null}
-            <AnimatedPressable
-              style={[styles.submitButton, { backgroundColor: colors.primary }, (!description.trim() || loading) && styles.submitButtonDisabled]}
+            {error ? (
+              <View style={{ marginTop: spacing.md }}>
+                <Text style={[typo.caption, { color: colors.error }]}>{error}</Text>
+              </View>
+            ) : null}
+            <Button
+              title={loading ? '分析中...' : '分析根本原因'}
               onPress={handleAnalyze}
+              loading={loading}
               disabled={!description.trim() || loading}
-              pressScale={0.97}
-              accessibilityLabel="分析根本原因"
-            >
-              {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.submitButtonText}>分析根本原因</Text>}
-            </AnimatedPressable>
-          </View>
+              icon="analytics-outline"
+              style={{ marginTop: spacing.xl }}
+            />
+          </Card>
         </FadeInView>
       )}
 
+      {/* Analysis Results */}
       {result && !loading && (
         <View style={styles.resultSection}>
-          <FadeInView delay={100}><ResultBlock title="根本原因" content={result.root_cause} color={colors.primary} iconName="search-outline" /></FadeInView>
-          <FadeInView delay={250}><ResultBlock title="道歉重点" content={result.apology_focus} color={colors.secondary} iconName="chatbubble-outline" /></FadeInView>
-          <FadeInView delay={400}><ResultBlock title="补救行动" content={result.action_tips} color={colors.calm} iconName="target" /></FadeInView>
+          <FadeInView delay={100}>
+            <ResultBlock title="根本原因" content={result.root_cause} color={colors.primary} iconName="search-outline" />
+          </FadeInView>
+          <FadeInView delay={250}>
+            <ResultBlock title="道歉重点" content={result.apology_focus} color={colors.secondary} iconName="chatbubble-outline" />
+          </FadeInView>
+          <FadeInView delay={400}>
+            <ResultBlock title="补救行动" content={result.action_tips} color={colors.calm} iconName="target" />
+          </FadeInView>
+
           {!saved ? (
-            <AnimatedPressable style={[styles.saveBtn, { backgroundColor: colors.secondary }]} onPress={handleSaveToMinefield} pressScale={0.97} accessibilityLabel="添加到雷区">
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                <Ionicons name="archive-outline" size={18} color="#fff" />
-                <Text style={styles.saveBtnText}>添加到雷区</Text>
-              </View>
-            </AnimatedPressable>
+            <Button
+              title="添加到雷区"
+              onPress={handleSaveToMinefield}
+              variant="secondary"
+              icon="archive-outline"
+              style={{ marginTop: spacing.md }}
+            />
           ) : (
             <FadeInView delay={150}>
-              <View style={[styles.savedBadge, { backgroundColor: colors.success + '15', borderColor: colors.success }]}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                  <Ionicons name="checkmark-circle" size={18} color={colors.success} />
-                  <Text style={[styles.savedText, { color: colors.success }]}>已添加到雷区</Text>
+              <Card variant="outlined" style={{ borderColor: colors.success, backgroundColor: colors.success + '10' }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+                  <Icon name="checkmark-circle" size={18} color={colors.success} />
+                  <Text style={[typo.body, { color: colors.success, fontWeight: '600' }]}>
+                    已添加到雷区
+                  </Text>
                 </View>
-              </View>
+              </Card>
             </FadeInView>
           )}
+
           {saved && !rating && (
             <FadeInView delay={250}>
-              <View style={styles.ratingSection}>
-                <Text style={[styles.ratingPrompt, { color: colors.textSecondary }]}>这个分析结果准确吗？</Text>
+              <View style={[styles.ratingSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
+                <Text style={[typo.bodySecondary, { textAlign: 'center', marginBottom: spacing.md }]}>
+                  这个分析结果准确吗？
+                </Text>
                 <View style={styles.ratingRow}>
-                  <AnimatedPressable style={[styles.ratingBtn, { borderColor: colors.border, backgroundColor: colors.success + '20' }]} onPress={() => handleRate('correct')} pressScale={0.95} accessibilityLabel="评价为准确">
-                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                      <Ionicons name="thumbs-up-outline" size={16} color={colors.success} />
-                      <Text style={[styles.ratingBtnText, { color: colors.success }]}>准确</Text>
+                  <TouchableOpacity
+                    onPress={() => handleRate('correct')}
+                    style={[styles.ratingBtn, { borderColor: colors.success, backgroundColor: colors.success + '15' }]}
+                    accessibilityLabel="评价为准确"
+                  >
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
+                      <Icon name="thumbs-up-outline" size={16} color={colors.success} />
+                      <Text style={[typo.label, { color: colors.success }]}>准确</Text>
                     </View>
-                  </AnimatedPressable>
-                  <AnimatedPressable style={[styles.ratingBtn, { borderColor: colors.border, backgroundColor: colors.error + '20' }]} onPress={() => handleRate('incorrect')} pressScale={0.95} accessibilityLabel="评价为不准确">
-                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                      <Ionicons name="thumbs-down-outline" size={16} color={colors.error} />
-                      <Text style={[styles.ratingBtnText, { color: colors.error }]}>不准确</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={() => handleRate('incorrect')}
+                    style={[styles.ratingBtn, { borderColor: colors.error, backgroundColor: colors.error + '15' }]}
+                    accessibilityLabel="评价为不准确"
+                  >
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
+                      <Icon name="thumbs-down-outline" size={16} color={colors.error} />
+                      <Text style={[typo.label, { color: colors.error }]}>不准确</Text>
                     </View>
-                  </AnimatedPressable>
+                  </TouchableOpacity>
                 </View>
               </View>
             </FadeInView>
           )}
+
           {rating && (
             <FadeInView delay={150}>
-              <View style={[styles.ratingSection, { backgroundColor: colors.success + '15', borderRadius: radius.md, padding: spacing.lg }]}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-                  <Ionicons name={rating === 'correct' ? 'checkmark-circle' : 'checkmark-circle'} size={16} color={rating === 'correct' ? colors.success : colors.textSecondary} />
-                  <Text style={[styles.ratingPrompt, { marginBottom: 0, textAlign: 'center', color: rating === 'correct' ? colors.success : colors.textSecondary }]}>
+              <Card variant="ghost" style={{ backgroundColor: colors.success + '10' }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm }}>
+                  <Icon name="checkmark-circle" size={16} color={rating === 'correct' ? colors.success : colors.textSecondary} />
+                  <Text style={[typo.bodySecondary, { textAlign: 'center' }]}>
                     {rating === 'correct' ? '感谢反馈！' : '已记录'}
                   </Text>
                 </View>
-              </View>
+              </Card>
             </FadeInView>
           )}
+
+          {/* Share Modal */}
           <Modal visible={showShareModal} transparent animationType="fade">
             <View style={shareStyles.overlay}>
               <View style={[shareStyles.sheet, { backgroundColor: colors.card }]}>
-                <Text style={[shareStyles.title, { color: colors.textPrimary }]}>分享到广场</Text>
-                <Text style={[shareStyles.desc, { color: colors.textSecondary }]}>帮助更多情侣了解彼此</Text>
-                <AnimatedPressable style={[shareStyles.option, { backgroundColor: colors.bg, borderColor: colors.border }, shareType === 'anonymous' && { borderColor: colors.primary, backgroundColor: colors.primaryLight }]} onPress={() => setShareType('anonymous')} pressScale={0.97} accessibilityLabel="匿名分享">
-                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                    <Ionicons name="eye-off-outline" size={18} color={colors.textPrimary} />
-                    <Text style={[shareStyles.optionTitle, { color: colors.textPrimary }]}>匿名分享</Text>
+                <Text style={[typo.sectionTitle, { textAlign: 'center', marginBottom: spacing.xs }]}>
+                  分享到广场
+                </Text>
+                <Text style={[typo.bodySecondary, { textAlign: 'center', marginBottom: spacing.xl }]}>
+                  帮助更多情侣了解彼此
+                </Text>
+                <TouchableOpacity
+                  onPress={() => setShareType('anonymous')}
+                  style={[
+                    shareStyles.option,
+                    { backgroundColor: colors.bg, borderColor: colors.border },
+                    shareType === 'anonymous' && { borderColor: colors.primary, backgroundColor: colors.primaryLight },
+                  ]}
+                  accessibilityLabel="匿名分享"
+                >
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+                    <Icon name="eye-off-outline" size={18} color={colors.textPrimary} />
+                    <Text style={[typo.cardTitle, { color: colors.textPrimary }]}>匿名分享</Text>
                   </View>
-                  <Text style={[shareStyles.optionDesc, { color: colors.textSecondary }]}>不显示你的昵称</Text>
-                </AnimatedPressable>
-                <AnimatedPressable style={[shareStyles.option, { backgroundColor: colors.bg, borderColor: colors.border }, shareType === 'nickname' && { borderColor: colors.primary, backgroundColor: colors.primaryLight }]} onPress={() => setShareType('nickname')} pressScale={0.97} accessibilityLabel="显示昵称分享">
-                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                    <Ionicons name="person-outline" size={18} color={colors.textPrimary} />
-                    <Text style={[shareStyles.optionTitle, { color: colors.textPrimary }]}>显示昵称</Text>
+                  <Text style={[typo.caption, { color: colors.textSecondary }]}>不显示你的昵称</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => setShareType('nickname')}
+                  style={[
+                    shareStyles.option,
+                    { backgroundColor: colors.bg, borderColor: colors.border },
+                    shareType === 'nickname' && { borderColor: colors.primary, backgroundColor: colors.primaryLight },
+                  ]}
+                  accessibilityLabel="显示昵称分享"
+                >
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+                    <Icon name="person-outline" size={18} color={colors.textPrimary} />
+                    <Text style={[typo.cardTitle, { color: colors.textPrimary }]}>显示昵称</Text>
                   </View>
-                  <Text style={[shareStyles.optionDesc, { color: colors.textSecondary }]}>其他用户可以看到你的昵称</Text>
-                </AnimatedPressable>
-                <AnimatedPressable style={[shareStyles.confirmBtn, { backgroundColor: colors.primary }]} onPress={handleShare} disabled={sharing} pressScale={0.97} accessibilityLabel="确认分享">
-                  {sharing ? <ActivityIndicator color="#fff" /> : (
-                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                      <Ionicons name="share-outline" size={18} color="#fff" />
-                      <Text style={styles.saveBtnText}>分享</Text>
-                    </View>
-                  )}
-                </AnimatedPressable>
-                <TouchableOpacity onPress={() => setShowShareModal(false)} accessibilityLabel="暂时不分享">
-                  <Text style={[shareStyles.cancelText, { color: colors.textSecondary }]}>暂时不分享</Text>
+                  <Text style={[typo.caption, { color: colors.textSecondary }]}>其他用户可以看到你的昵称</Text>
+                </TouchableOpacity>
+                <Button
+                  title="分享"
+                  onPress={handleShare}
+                  loading={sharing}
+                  icon="share-outline"
+                  style={{ marginTop: spacing.md }}
+                />
+                <TouchableOpacity onPress={() => setShowShareModal(false)} style={{ marginTop: spacing.lg }} accessibilityLabel="暂时不分享">
+                  <Text style={[typo.bodySecondary, { textAlign: 'center' }]}>暂时不分享</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -318,41 +392,17 @@ const styles = StyleSheet.create({
   content: { padding: spacing.xl },
   hero: { paddingTop: HEADER_TOP + spacing.lg, paddingBottom: spacing.xxl },
   eyebrow: { alignSelf: 'flex-start', paddingHorizontal: spacing.md, paddingVertical: spacing.xs, borderRadius: radius.full, marginBottom: spacing.md },
-  eyebrowText: { fontSize: 12, fontWeight: '600', letterSpacing: 0.5 },
-  heroTitle: { fontSize: 34, fontWeight: '700', lineHeight: 44 },
-  heroSubtitle: { fontSize: 16, lineHeight: 24, marginTop: spacing.sm, paddingRight: spacing.xxl },
-  ctaButton: { paddingHorizontal: spacing.xxl, paddingVertical: spacing.lg + 2, borderRadius: 14, marginTop: spacing.xl, alignSelf: 'flex-start', ...shadows.md },
-  ctaButtonText: { fontSize: 17, fontWeight: '600', color: '#fff' },
-  formSection: { borderRadius: 16, padding: spacing.xl, marginBottom: spacing.xl, ...shadows.sm },
-  sectionTitle: { fontSize: 18, fontWeight: '600', marginBottom: spacing.md },
-  sectionSubtitle: { fontSize: 14, fontWeight: '600', marginTop: spacing.lg, marginBottom: spacing.sm },
-  textInput: { borderBottomWidth: 1, paddingVertical: spacing.md, fontSize: 15, lineHeight: 22, minHeight: 100, textAlignVertical: 'top' },
+  ctaButton: { paddingHorizontal: spacing.xxl, paddingVertical: spacing.lg + 2, borderRadius: radius.lg, marginTop: spacing.xl, alignSelf: 'flex-start', ...shadows.md },
+  textInput: { borderWidth: 1, borderRadius: radius.md, padding: spacing.lg, fontSize: 15, lineHeight: 22, minHeight: 120, textAlignVertical: 'top' },
   pickerRow: { flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap' },
-  errorText: { fontSize: 13, marginTop: spacing.sm },
-  submitButton: { borderRadius: 14, padding: spacing.lg, alignItems: 'center', marginTop: spacing.xl },
-  saveBtn: { borderRadius: 14, padding: spacing.lg, alignItems: 'center', marginTop: spacing.lg },
-  saveBtnText: { fontSize: 16, fontWeight: '600', color: '#fff' },
-  savedBadge: { borderRadius: 14, padding: spacing.lg, alignItems: 'center', marginTop: spacing.lg, borderWidth: 1 },
-  savedText: { fontSize: 15, fontWeight: '600' },
-  submitButtonDisabled: { opacity: 0.5 },
-  submitButtonText: { fontSize: 17, fontWeight: '600', color: '#fff' },
   resultSection: { gap: spacing.lg },
-  ratingSection: { marginTop: spacing.lg },
-  ratingPrompt: { fontSize: 14, marginBottom: spacing.sm, textAlign: 'center' },
+  ratingSection: { borderRadius: radius.lg, padding: spacing.lg, borderWidth: 1, marginTop: spacing.lg },
   ratingRow: { flexDirection: 'row', gap: spacing.md, justifyContent: 'center' },
-  ratingBtn: { flex: 1, paddingVertical: spacing.md, borderRadius: 14, alignItems: 'center', borderWidth: 1 },
-  ratingBtnText: { fontSize: 15, fontWeight: '600' },
+  ratingBtn: { flex: 1, paddingVertical: spacing.md, borderRadius: radius.md, alignItems: 'center', borderWidth: 1 },
 });
 
 const shareStyles = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' },
   sheet: { borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, padding: spacing.xl, paddingBottom: spacing.xxxl },
-  title: { fontSize: 20, fontWeight: '700', textAlign: 'center', marginBottom: spacing.xs },
-  desc: { fontSize: 14, textAlign: 'center', marginBottom: spacing.xl },
   option: { borderRadius: radius.md, padding: spacing.lg, marginBottom: spacing.sm, borderWidth: 1 },
-  optionTitle: { fontSize: 16, fontWeight: '600' },
-  optionDesc: { fontSize: 13, marginTop: spacing.xs },
-  confirmBtn: { borderRadius: radius.md, padding: spacing.lg, alignItems: 'center', marginTop: spacing.md },
-  confirmText: { fontSize: 17, fontWeight: '600', color: '#fff' },
-  cancelText: { textAlign: 'center', marginTop: spacing.lg, fontSize: 14 },
 });

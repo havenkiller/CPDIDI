@@ -39,3 +39,24 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Playwright MCP logs & screenshots
+.playwright-mcp/
+
+# Codegraph daemon
+.codegraph/
+
+# Environment files with secrets
+.env
+.env.*
+backend/.env
+
+# Temporary files
+uifail.txt
+assets/icons-backup/
+图标资源/
